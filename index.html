@@ -3,1396 +3,1765 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MP Prototype – Just Eat Takeaway</title>
+  <title>Marketplace Orderpad – PIE Design System</title>
+
+  <!-- PIE: JET Sans Digital variable font -->
+  <link rel="preconnect" href="https://pie-design-system-cdn.production.jet-external.com">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    @font-face {
+      font-family: JETSansDigital;
+      src: url('https://pie-design-system-cdn.production.jet-external.com/fonts/JETSansDigital-VF-optimised-extended.woff2') format('woff2');
+      font-weight: 100 1000;
+      font-stretch: 25% 151%;
+      font-style: oblique 0deg 20deg;
+      font-display: swap;
+    }
+  </style>
+
+  <style>
+    /* ════════════════════════════════════════
+       PIE DESIGN TOKENS
+    ════════════════════════════════════════ */
+    :root {
+      /* Primitive colours */
+      --dt-color-orange:            #f36805;
+      --dt-color-orange-0:          #fff2e5;
+      --dt-color-orange-10:         #fddfc3;
+      --dt-color-orange-30:         #ff8000;
+      --dt-color-truffle-5:         #fdfdfb;
+      --dt-color-truffle-10:        #f6f3ef;
+      --dt-color-truffle-20:        #f0ece6;
+      --dt-color-truffle-30:        #e7e2da;
+      --dt-color-truffle-55:        #beb7ac;
+      --dt-color-truffle-65:        #8c867e;
+      --dt-color-truffle-70:        #59564f;
+      --dt-color-truffle-75:        #4c4843;
+      --dt-color-truffle-90:        #1c1a17;
+      --dt-color-charcoal-80:       #242e30;
+      --dt-color-charcoal-70:       #3c4c4f;
+      --dt-color-mozzarella-20:     #efedea;
+      --dt-color-green:             #2b7836;
+      --dt-color-green-5:           #ceeed3;
+      --dt-color-green-10:          #b4e4bb;
+      --dt-color-red:               #cc0300;
+      --dt-color-red-5:             #ffd2d1;
+      --dt-color-red-10:            #ffbbba;
+      --dt-color-blue:              #3147ad;
+      --dt-color-blue-5:            #e4e9fb;
+      --dt-color-white:             #ffffff;
+      --dt-color-black:             #000000;
+      --dt-color-yellow:            #ffd600;
+
+      /* Semantic – container */
+      --dt-color-container-default:   var(--dt-color-white);
+      --dt-color-container-subtle:    var(--dt-color-truffle-10);
+      --dt-color-container-strong:    var(--dt-color-truffle-20);
+
+      /* Semantic – border */
+      --dt-color-border-default:      var(--dt-color-truffle-20);
+      --dt-color-border-strong:       var(--dt-color-truffle-30);
+
+      /* Semantic – interactive */
+      --dt-color-interactive-brand:   var(--dt-color-orange);
+      --dt-color-interactive-primary: var(--dt-color-truffle-90);
+      --dt-color-interactive-secondary: var(--dt-color-truffle-10);
+
+      /* Semantic – content */
+      --dt-color-content-default:     var(--dt-color-charcoal-80);
+      --dt-color-content-subdued:     var(--dt-color-truffle-65);
+      --dt-color-content-light:       var(--dt-color-white);
+      --dt-color-content-brand:       var(--dt-color-orange);
+      --dt-color-content-positive:    var(--dt-color-green);
+      --dt-color-content-error:       var(--dt-color-red);
+
+      /* Semantic – support */
+      --dt-color-support-positive:        var(--dt-color-green);
+      --dt-color-support-positive-tonal:  var(--dt-color-green-5);
+      --dt-color-support-error:           var(--dt-color-red);
+      --dt-color-support-error-tonal:     var(--dt-color-red-5);
+      --dt-color-support-info-tonal:      var(--dt-color-blue-5);
+      --dt-color-support-info:            var(--dt-color-blue);
+      --dt-color-support-brand-tonal:     var(--dt-color-orange-10);
+
+      /* Typography */
+      --dt-font-family-primary: JETSansDigital, Arial, sans-serif;
+      --dt-font-weight-regular:    400;
+      --dt-font-weight-bold:       700;
+      --dt-font-weight-extrabold:  800;
+      --dt-font-weight-black:      900;
+      --dt-font-weight-extrablack: 1000;
+
+      /* Border radius */
+      --dt-radius-rounded-a: 4px;
+      --dt-radius-rounded-b: 8px;
+      --dt-radius-rounded-c: 12px;
+      --dt-radius-rounded-d: 16px;
+      --dt-radius-rounded-e: 50rem;
+
+      /* Spacing (4px grid) */
+      --dt-spacing-a: 4px;
+      --dt-spacing-b: 8px;
+      --dt-spacing-c: 12px;
+      --dt-spacing-d: 16px;
+      --dt-spacing-e: 24px;
+      --dt-spacing-f: 32px;
+      --dt-spacing-g: 40px;
+      --dt-spacing-h: 56px;
+    }
+
+    /* ════════════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════════════ */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-feature-settings: "tnum";
+    }
 
     body {
-      background: #D0D0D0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      background: var(--dt-color-truffle-30);
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--dt-font-family-primary);
+      color: var(--dt-color-content-default);
     }
 
-    .flow-label {
-      color: #666;
-      font-size: 12px;
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    /* ── Device shell ─────────────────────────────────── */
-    .device {
+    /* ════════════════════════════════════════
+       PHONE SHELL
+    ════════════════════════════════════════ */
+    .phone {
       width: 360px;
       height: 640px;
-      background: white;
-      border-radius: 24px;
+      background: var(--dt-color-container-default);
+      border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.1);
       position: relative;
+      box-shadow:
+        0 0 0 8px #1a1a1a,
+        0 0 0 10px #2e2e2e,
+        2px 0 0 10px #111,
+        -2px 0 0 10px #111,
+        0 28px 80px rgba(0,0,0,0.55);
     }
+    .phone::before { display: none; }
 
-    /* ── Screen management ────────────────────────────── */
+    /* ════════════════════════════════════════
+       SCREENS
+    ════════════════════════════════════════ */
     .screen {
+      display: none;
       position: absolute;
       inset: 0;
-      background: white;
-      display: none;
+      background: var(--dt-color-container-default);
       flex-direction: column;
-      overflow: hidden;
     }
     .screen.active { display: flex; }
-    .screen.slide-in  { animation: slideIn  0.22s ease-out; }
-    .screen.slide-back { animation: slideBack 0.22s ease-out; }
 
-    @keyframes slideIn  { from { transform: translateX(100%); } to { transform: translateX(0); } }
-    @keyframes slideBack { from { transform: translateX(-25%); } to { transform: translateX(0); } }
-
-    /* ── Status bar ───────────────────────────────────── */
+    /* ── Status bar ── */
     .status-bar {
-      background: white;
+      height: 44px;
+      padding: 0 var(--dt-spacing-d);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 6px 16px 4px;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 22px;
+      justify-content: space-between;
       flex-shrink: 0;
+      background: #000;
+      color: #fff;
     }
-    .status-icons { display: flex; gap: 5px; align-items: center; }
-    .signal-bars { display: flex; gap: 1px; align-items: flex-end; height: 12px; }
-    .signal-bars span {
-      width: 3px; background: #1A1A1A; border-radius: 1px;
+    .status-time {
+      font-size: 15px;
+      font-weight: var(--dt-font-weight-bold);
+      letter-spacing: -0.3px;
+      color: #fff;
     }
-    .signal-bars span:nth-child(1) { height: 4px; }
-    .signal-bars span:nth-child(2) { height: 6px; }
-    .signal-bars span:nth-child(3) { height: 9px; }
-    .signal-bars span:nth-child(4) { height: 12px; }
-    .wifi-icon { font-size: 12px; }
-    .battery {
-      display: flex; align-items: center; gap: 1px;
-      border: 1.5px solid #1A1A1A; border-radius: 2px;
-      padding: 1px 2px; height: 12px; width: 22px; position: relative;
-    }
-    .battery::after {
-      content: ''; position: absolute; right: -4px;
-      width: 2px; height: 6px; background: #1A1A1A; border-radius: 0 1px 1px 0;
-    }
-    .battery-fill { background: #1A1A1A; height: 100%; width: 75%; border-radius: 1px; }
+    .status-icons { display: flex; align-items: center; gap: 5px; color: #fff; }
 
-    /* ── App header ───────────────────────────────────── */
+    /* ── App top bar ── */
     .app-header {
-      background: white;
-      padding: 8px 16px;
+      height: 52px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #F0F0F0;
+      justify-content: space-between;
+      padding: 0 var(--dt-spacing-b);
+      border-bottom: 1px solid var(--dt-color-border-default);
       flex-shrink: 0;
     }
-    .header-icon {
+
+    /* ── Page header (detail screens) ── */
+    .page-header {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--dt-spacing-b);
+      border-bottom: 1px solid var(--dt-color-border-default);
+      flex-shrink: 0;
+    }
+    .page-title {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-black);
+      line-height: 20px;
+      color: var(--dt-color-content-default);
+    }
+
+    /* ── Icon button (PIE icon-button) ── */
+    .icon-btn {
       width: 40px; height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: var(--dt-radius-rounded-b);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; border-radius: 8px;
-    }
-    .header-icon:active { background: #F5F5F5; }
-    .hamburger { display: flex; flex-direction: column; gap: 4px; }
-    .hamburger span { width: 20px; height: 2px; background: #1A1A1A; border-radius: 2px; }
-
-    /* JET bag logo */
-    .jet-logo svg { width: 36px; height: 36px; }
-
-    /* Bell */
-    .bell-wrap { position: relative; }
-    .bell-dot {
-      position: absolute; top: 5px; right: 5px;
-      width: 8px; height: 8px;
-      background: #E53935; border-radius: 50%;
-      border: 1.5px solid white;
-      display: none;
-    }
-    .bell-dot.visible { display: block; }
-
-    /* ── Back header ──────────────────────────────────── */
-    .back-header {
-      background: white;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #F0F0F0;
-      flex-shrink: 0;
-    }
-    .back-btn {
-      width: 36px; height: 36px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 20px; color: #1A1A1A;
-      border-radius: 50%;
-    }
-    .back-btn:active { background: #F5F5F5; }
-    .back-header-title { font-size: 17px; font-weight: 700; }
-
-    /* ── Tab bar ──────────────────────────────────────── */
-    .tab-section {
-      padding: 16px 16px 12px;
-      flex-shrink: 0;
-    }
-    .tab-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
-    .tabs { display: flex; gap: 8px; }
-    .tab {
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 500;
       cursor: pointer;
-      border: 1.5px solid #CCCCCC;
-      background: white;
-      color: #1A1A1A;
-      transition: all 0.15s;
+      color: var(--dt-color-content-default);
+      transition: background 0.15s;
+    }
+    .icon-btn:hover  { background: var(--dt-color-container-subtle); }
+    .icon-btn:active { background: var(--dt-color-container-strong); }
+
+    /* notification dot on bell */
+    .has-notif { position: relative; }
+    .has-notif::after {
+      content: '';
+      position: absolute; top: 7px; right: 7px;
+      width: 9px; height: 9px;
+      background: var(--dt-color-interactive-brand);
+      border-radius: 50%;
+      border: 2px solid var(--dt-color-container-default);
+    }
+
+    /* ── Section heading ── */
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--dt-spacing-d) var(--dt-spacing-d) var(--dt-spacing-a);
+    }
+    .section-heading h1 {
+      /* PIE heading-l narrow: 24px/28px, weight black (900) */
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: var(--dt-font-weight-black);
+      color: var(--dt-color-content-default);
+    }
+
+    /* ── Tab bar (PIE chip/tag group pattern) ── */
+    .tab-bar {
+      display: flex; gap: var(--dt-spacing-b);
+      padding: var(--dt-spacing-b) var(--dt-spacing-d) var(--dt-spacing-c);
+      border-bottom: 1px solid var(--dt-color-border-default);
+      flex-shrink: 0;
+    }
+    .tab {
+      flex: 1; height: 36px;
+      border: 1.5px solid var(--dt-color-border-strong);
+      border-radius: var(--dt-radius-rounded-e);
+      font-family: var(--dt-font-family-primary);
+      font-size: 13px;
+      font-weight: var(--dt-font-weight-bold);
+      cursor: pointer;
+      background: var(--dt-color-container-default);
+      color: var(--dt-color-content-default);
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
       white-space: nowrap;
     }
     .tab.active {
-      background: #1A1A1A; color: white; border-color: #1A1A1A;
+      background: var(--dt-color-interactive-primary);
+      color: var(--dt-color-content-light);
+      border-color: var(--dt-color-interactive-primary);
+    }
+    .tab:hover:not(.active) {
+      background: var(--dt-color-container-subtle);
     }
 
-    /* ── Scrollable content area ──────────────────────── */
-    .content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 4px 16px 8px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .content::-webkit-scrollbar { display: none; }
+    /* ── Scroll area ── */
+    .scroll-content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .scroll-content::-webkit-scrollbar { display: none; }
 
-    /* ── Order card ───────────────────────────────────── */
+    /* ── Order card ── */
     .order-card {
-      background: white;
-      border-radius: 10px;
-      padding: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.10);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: var(--dt-spacing-c);
+      padding: var(--dt-spacing-c) var(--dt-spacing-d);
+      margin: var(--dt-spacing-d) var(--dt-spacing-d) 0;
+      border: 1.5px solid var(--dt-color-border-default);
+      border-radius: var(--dt-radius-rounded-c);
       cursor: pointer;
-      margin-bottom: 10px;
-      transition: transform 0.1s, box-shadow 0.1s;
+      background: var(--dt-color-container-default);
+      transition: background 0.12s, border-color 0.12s;
     }
-    .order-card:active { transform: scale(0.98); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .order-card:last-child { margin-bottom: var(--dt-spacing-d); }
+    .order-card:hover  { background: var(--dt-color-container-subtle); border-color: var(--dt-color-border-strong); }
+    .order-card:active { background: var(--dt-color-container-strong); }
+    .order-card.is-late { border-color: var(--dt-color-red-10); }
 
-    /* ── Circular timer ───────────────────────────────── */
-    .timer-wrap {
+    /* ── Ring timer ── */
+    .ring-timer {
+      flex-shrink: 0;
+      width: 56px; height: 56px;
       position: relative;
-      width: 58px; height: 58px;
-      flex-shrink: 0;
     }
-    .timer-wrap svg { transform: rotate(-90deg); }
-    .timer-track   { fill: none; stroke: #EBEBEB; stroke-width: 4; }
-    .timer-ring    { fill: none; stroke-width: 4; stroke-linecap: round; }
-    .timer-label {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      line-height: 1.1;
-    }
-    .timer-num  { font-size: 14px; font-weight: 800; }
-    .timer-unit { font-size: 9px; color: #777; }
+    .ring-timer svg { display: block; }
+    /* text inside SVG inherits font via CSS */
+    .ring-timer text { font-family: JETSansDigital, Arial, sans-serif; }
 
-    /* ── Order card content ───────────────────────────── */
-    .order-body { flex: 1; min-width: 0; }
-    .order-title {
-      font-size: 13.5px; font-weight: 700;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-bottom: 5px;
-    }
-    .order-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .chip {
-      display: flex; align-items: center; gap: 3px;
-      font-size: 12px; color: #555;
-    }
-
-    /* Action button */
-    .action-btn {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      border: 2px solid #F46A00;
-      background: white;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .action-btn:hover { background: #FFF3EB; }
-    .action-btn svg { width: 20px; height: 20px; }
-
-    /* ── Alert banner ─────────────────────────────────── */
-    .alert-banner {
-      background: #FFF3CD;
-      border-left: 3px solid #F46A00;
-      padding: 8px 12px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      color: #555;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ── Scheduled accordion ──────────────────────────── */
-    .sched-bar {
-      background: white;
-      border-top: 1px solid #E8E8E8;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .sched-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
-    .sched-chevron { font-size: 16px; color: #888; transition: transform 0.2s; }
-    .sched-chevron.open { transform: rotate(180deg); }
-    .sched-expanded {
-      border-top: 1px solid #F0F0F0;
-      padding: 0 16px 12px;
-      display: none;
-    }
-    .sched-expanded.visible { display: block; }
-    .sched-order-card {
-      background: #F8F8F8;
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .order-info { flex: 1; min-width: 0; }
+    .order-addr {
       font-size: 13px;
+      font-weight: var(--dt-font-weight-extrabold);
+      line-height: 18px;
+      color: var(--dt-color-content-default);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .sched-time { font-weight: 700; font-size: 13px; }
+    .order-addr-wrap {
+      font-size: 13px;
+      font-weight: var(--dt-font-weight-extrabold);
+      line-height: 17px;
+      color: var(--dt-color-content-default);
+    }
+    .order-sub {
+      display: flex; align-items: center; gap: var(--dt-spacing-b);
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--dt-color-content-subdued);
+      flex-wrap: wrap;
+    }
+    .order-sub-icons {
+      display: flex; align-items: center; gap: 4px;
+      margin-top: 2px;
+    }
 
-    /* ── Bottom nav bar ───────────────────────────────── */
-    .bottom-nav {
-      background: #1A1A1A;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 0;
+    /* ── Handover action button (right of card) ── */
+    .card-action {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--dt-color-border-strong);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--dt-color-interactive-brand);
+      background: var(--dt-color-container-default);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .card-action:hover { background: var(--dt-color-orange-0); border-color: var(--dt-color-orange); }
+    .card-action.done-action { color: var(--dt-color-interactive-brand); }
+    .card-action.done-action:hover { background: var(--dt-color-orange-0); border-color: var(--dt-color-orange); }
+
+    /* ── Empty state ── */
+    .empty-state {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: var(--dt-spacing-f) var(--dt-spacing-e);
+      text-align: center;
+    }
+    .empty-art { width: 150px; height: 150px; margin-bottom: var(--dt-spacing-e); }
+    .empty-title {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-black);
+      line-height: 20px;
+      color: var(--dt-color-content-default);
+      margin-bottom: var(--dt-spacing-b);
+    }
+    .empty-desc {
+      font-size: 14px;
+      font-weight: var(--dt-font-weight-regular);
+      line-height: 20px;
+      color: var(--dt-color-content-subdued);
+    }
+
+    /* ── Android bottom nav ── */
+    .android-nav {
+      height: 52px;
+      background: var(--dt-color-truffle-90);
+      display: flex; align-items: center; justify-content: space-around;
       flex-shrink: 0;
     }
     .nav-btn {
-      color: rgba(255,255,255,0.85);
-      cursor: pointer;
-      padding: 6px 24px;
-      border-radius: 4px;
-      font-size: 16px;
-      user-select: none;
-    }
-    .nav-btn:active { background: rgba(255,255,255,0.1); }
-
-    /* ── New order overlay ────────────────────────────── */
-    .new-order-screen {
-      position: absolute;
-      inset: 0;
-      background: #F5F5F5;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      z-index: 50;
-    }
-    .new-order-screen.hidden { display: none; }
-    .new-order-screen::-webkit-scrollbar { display: none; }
-
-    .new-order-title {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      padding: 20px 16px 8px;
-    }
-
-    .time-adjuster {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      padding: 8px 16px 12px;
-    }
-    .adj-btn {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      background: #E8ECFF;
-      color: #3B5FDB;
-      font-size: 26px;
-      font-weight: 300;
-      border: none;
-      cursor: pointer;
+      width: 54px; height: 36px;
       display: flex; align-items: center; justify-content: center;
-      transition: background 0.15s;
+      cursor: pointer; opacity: 0.6; border-radius: var(--dt-radius-rounded-b);
+      transition: opacity 0.15s;
+      color: var(--dt-color-white);
+    }
+    .nav-btn:hover { opacity: 1; }
+
+    /* ════════════════════════════════════════
+       NEW ORDER BOTTOM SHEET
+    ════════════════════════════════════════ */
+    .modal-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(28, 26, 23, 0.6);
+      display: flex; align-items: flex-end;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-sheet {
+      width: 100%;
+      background: var(--dt-color-container-default);
+      border-radius: var(--dt-radius-rounded-d) var(--dt-radius-rounded-d) 0 0;
+      max-height: 88%;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.28s cubic-bezier(0.32,0.72,0,1);
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .modal-handle {
+      width: 36px; height: 4px;
+      background: var(--dt-color-truffle-30);
+      border-radius: var(--dt-radius-rounded-e);
+      margin: var(--dt-spacing-b) auto var(--dt-spacing-a);
+    }
+    .modal-title-row {
+      padding: var(--dt-spacing-b) var(--dt-spacing-d) var(--dt-spacing-c);
+      text-align: center;
+      border-bottom: 1px solid var(--dt-color-border-default);
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: var(--dt-font-weight-extrablack);
+      line-height: 24px;
+    }
+
+    /* Timer control */
+    .timer-control-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--dt-spacing-e); padding: var(--dt-spacing-d) var(--dt-spacing-d);
+      border-bottom: 1px solid var(--dt-color-border-default);
+    }
+    .ctrl-btn {
+      width: 44px; height: 44px;
+      border: 2px solid var(--dt-color-border-strong);
+      border-radius: var(--dt-radius-rounded-e);
+      background: var(--dt-color-container-default);
+      font-size: 24px; font-weight: var(--dt-font-weight-regular);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--dt-color-content-default);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover  { background: var(--dt-color-container-subtle); }
+    .ctrl-btn:active { background: var(--dt-color-container-strong); }
+    .timer-big { text-align: center; }
+    .timer-big .num {
+      font-size: 52px;
+      font-weight: var(--dt-font-weight-extrablack);
+      color: var(--dt-color-content-default);
       line-height: 1;
     }
-    .adj-btn:hover  { background: #C8D0FF; }
-    .adj-btn:active { background: #B0BCFF; }
-
-    .adj-center { text-align: center; }
-    .adj-number { font-size: 52px; font-weight: 800; line-height: 1; color: #1A1A1A; }
-    .adj-unit   { font-size: 14px; color: #666; margin-top: 2px; }
-
-    .accept-btn {
-      margin: 4px 16px 12px;
-      background: #F46A00;
-      color: white;
-      border: none;
-      border-radius: 28px;
-      padding: 15px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      width: calc(100% - 32px);
-      transition: background 0.15s;
-    }
-    .accept-btn:hover  { background: #D85D00; }
-    .accept-btn:active { background: #C45200; }
-
-    .no-white { background: white; }
-
-    .order-detail-card {
-      background: white;
-      margin: 0 0 2px;
-      padding: 14px 16px;
-    }
-    .order-detail-card.divider-top { border-top: 1px solid #F0F0F0; }
-
-    .cust-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .cust-name { font-size: 15px; font-weight: 700; }
-    .badge {
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-    .badge-new    { background: #E8F5E9; color: #2E7D32; }
-    .badge-paid   { background: #E8F5E9; color: #2E7D32; }
-    .badge-unpaid { background: #FFE8E8; color: #C62828; }
-
-    .order-num-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
+    .timer-big .unit {
       font-size: 14px;
-      color: #555;
-      font-weight: 600;
-      margin-top: 4px;
+      font-weight: var(--dt-font-weight-regular);
+      color: var(--dt-color-content-subdued);
+      margin-top: var(--dt-spacing-a);
     }
 
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .price-val { font-size: 16px; font-weight: 700; }
+    .modal-accept-row { padding: var(--dt-spacing-c) var(--dt-spacing-d); border-bottom: 1px solid var(--dt-color-border-default); }
+    .modal-scroll { flex: 1; overflow-y: auto; padding: 0 var(--dt-spacing-d) var(--dt-spacing-d); }
+    .modal-scroll::-webkit-scrollbar { display: none; }
 
-    .items-list { padding: 0; }
-    .item-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 16px;
-      font-size: 14px;
+    /* Summary rows */
+    .summary-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--dt-spacing-c) 0;
+      border-bottom: 1px solid var(--dt-color-border-default);
+      font-size: 14px; line-height: 20px;
     }
-    .item-row.bold { font-weight: 700; }
-    .item-addon {
-      display: flex;
-      justify-content: space-between;
-      padding: 0 16px 6px 28px;
-      font-size: 13px;
-      color: #666;
-    }
-    .item-divider { height: 1px; background: #F5F5F5; margin: 0 16px; }
-    .show-more {
-      display: flex;
-      justify-content: center;
-      padding: 10px;
-      color: #888;
-      font-size: 18px;
-      cursor: pointer;
+    .summary-label { color: var(--dt-color-content-default); font-weight: var(--dt-font-weight-bold); }
+    .summary-sub   { color: var(--dt-color-content-subdued); font-weight: var(--dt-font-weight-regular); font-size: 13px; }
+    .price-big {
+      font-size: 22px;
+      font-weight: var(--dt-font-weight-extrablack);
+      color: var(--dt-color-content-default);
+      line-height: 1;
     }
 
-    /* ── Order details screen ─────────────────────────── */
-    .details-scroll {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    /* PIE Tags/Chips */
+    .tag {
+      display: inline-flex; align-items: center; gap: var(--dt-spacing-a);
+      font-family: var(--dt-font-family-primary);
+      font-size: 12px;
+      font-weight: var(--dt-font-weight-bold);
+      padding: var(--dt-spacing-a) var(--dt-spacing-c);
+      border-radius: var(--dt-radius-rounded-e);
     }
-    .details-scroll::-webkit-scrollbar { display: none; }
+    .tag-positive { background: var(--dt-color-support-positive-tonal); color: var(--dt-color-support-positive); }
+    .tag-error    { background: var(--dt-color-support-error-tonal);    color: var(--dt-color-support-error);    border: 1px solid var(--dt-color-red-10); }
+    .tag-neutral  { background: var(--dt-color-container-subtle);       color: var(--dt-color-content-subdued);  }
+    .tag-brand    { background: var(--dt-color-support-brand-tonal);    color: var(--dt-color-content-brand);    }
 
-    .details-order-top {
-      padding: 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
+    .tag-paid {
+      background: #eaf4ea; color: #242e30;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--dt-font-family-primary);
+      font-size: 12px; font-weight: 400;
+      padding: 1px 6px 1px 2px;
+      border-radius: var(--dt-radius-rounded-e);
+      white-space: nowrap;
     }
-    .details-info { flex: 1; min-width: 0; }
-    .details-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; line-height: 1.3; }
-    .details-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #555;
-    }
-    .details-more {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid #DDD;
-      background: white;
+    .tag-paid .tag-icon-box {
+      width: 16px; height: 16px;
+      background: #2d6b2d;
+      border-radius: 3px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #555;
-      cursor: pointer; flex-shrink: 0;
-    }
-
-    .cust-pill-row {
-      padding: 8px 16px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      border-bottom: 1px solid #F0F0F0;
-    }
-    .cust-pill {
-      font-size: 11px;
-      border: 1px solid #CCC;
-      border-radius: 4px;
-      padding: 2px 6px;
-      color: #555;
-    }
-    .cust-pill-name { font-weight: 700; flex: 1; }
-    .cust-pill-chev { color: #888; font-size: 16px; }
-
-    .items-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px 8px;
-    }
-    .items-count { font-size: 15px; font-weight: 700; }
-    .item-tags { display: flex; gap: 6px; }
-    .itag {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 10px;
-      font-weight: 600;
-      display: flex; align-items: center; gap: 3px;
-    }
-    .itag-alcohol { background: #F0F0F0; color: #333; }
-    .itag-unpaid  { background: #FFE8E8; color: #C62828; }
-
-    .subtotal-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 16px 4px;
-      font-size: 14px;
-      color: #555;
-    }
-
-    /* ── Bottom actions ───────────────────────────────── */
-    .btm-actions {
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border-top: 1px solid #F0F0F0;
       flex-shrink: 0;
     }
-    .btn-primary {
-      background: #F46A00; color: white;
-      border: none; border-radius: 28px;
-      padding: 14px; font-size: 15px; font-weight: 700;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: background 0.15s;
-    }
-    .btn-primary:hover  { background: #D85D00; }
-    .btn-primary:active { background: #C45200; }
-    .btn-secondary {
-      background: white; color: #1A1A1A;
-      border: 1.5px solid #DDD; border-radius: 28px;
-      padding: 13px; font-size: 15px; font-weight: 600;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-secondary:active { background: #F5F5F5; }
 
-    /* ── Empty state ──────────────────────────────────── */
-    .empty-state {
-      display: flex; flex-direction: column;
-      align-items: center;
-      padding: 40px 28px 20px;
-      text-align: center;
+    .tag-order, .tag-unpaid, .tag-delivery {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--dt-font-family-primary);
+      font-size: 12px; font-weight: 400;
+      padding: 1px 6px 1px 2px;
+      border-radius: var(--dt-radius-rounded-e);
+      white-space: nowrap;
     }
-    .empty-illo { font-size: 72px; margin-bottom: 16px; line-height: 1; }
-    .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .empty-desc  { font-size: 14px; color: #555; line-height: 1.55; }
+    .tag-order   { background: #f0ece6; color: #242e30; }
+    .tag-unpaid  { background: #ffd2d1; color: #242e30; }
+    .tag-delivery{ background: var(--dt-color-container-subtle); color: var(--dt-color-content-subdued); }
 
-    /* ── Cancellation modal ───────────────────────────── */
-    .modal-mask {
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,0.45);
+    .tag-order .tag-icon-box, .tag-unpaid .tag-icon-box, .tag-delivery .tag-icon-box {
+      width: 16px; height: 16px;
       display: flex; align-items: center; justify-content: center;
-      z-index: 200; padding: 24px;
+      flex-shrink: 0;
     }
-    .modal-mask.hidden { display: none; }
-    .cancel-card {
-      background: #FFF2F2;
-      border-radius: 16px;
-      padding: 24px 20px 20px;
-      width: 100%;
-      text-align: center;
+    .tag-order .tag-icon-box   { background: #2b2a28; border-radius: 3px; }
+    .tag-unpaid .tag-icon-box  { background: #cc0300; border-radius: 50%; }
+    .tag-delivery .tag-icon-box{ background: var(--dt-color-content-subdued); border-radius: 3px; }
+
+    .items-label {
+      font-size: 12px;
+      font-weight: var(--dt-font-weight-bold);
+      color: var(--dt-color-content-subdued);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: var(--dt-spacing-c) 0 var(--dt-spacing-a);
     }
-    .cancel-illo { font-size: 56px; margin-bottom: 14px; }
-    .cancel-title  { color: #C62828; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .cancel-sub    { font-size: 14px; color: #555; margin-bottom: 16px; }
-    .cancel-box {
-      background: #EBEBEB; border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 13px; color: #555;
-      margin-bottom: 10px;
+    .modal-item { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; line-height: 20px; }
+    .modal-item-name { color: var(--dt-color-content-default); font-weight: var(--dt-font-weight-regular); }
+    .modal-item-price { color: var(--dt-color-content-default); font-weight: var(--dt-font-weight-bold); }
+    .see-more { display: flex; justify-content: center; padding: var(--dt-spacing-b) 0; cursor: pointer; color: var(--dt-color-content-subdued); }
+
+    /* ════════════════════════════════════════
+       ORDER DETAIL
+    ════════════════════════════════════════ */
+    .addr-block {
+      display: flex; align-items: flex-start;
+      gap: var(--dt-spacing-c);
+      padding: var(--dt-spacing-d);
+      border-bottom: 1px solid var(--dt-color-border-default);
     }
-    .cancel-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 16px;
-      padding: 0 4px;
+    .detail-ring { flex-shrink: 0; }
+    .addr-info { flex: 1; min-width: 0; }
+    .addr-main {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-extrabold);
+      line-height: 22px;
+      color: var(--dt-color-content-default);
     }
-    .cancel-info span:first-child { font-weight: 600; }
-    .ok-btn {
-      width: 100%;
-      background: #3B5FDB; color: white;
-      border: none; border-radius: 28px;
-      padding: 13px; font-size: 15px; font-weight: 700;
+    .addr-meta { display: flex; align-items: center; gap: var(--dt-spacing-b); margin-top: var(--dt-spacing-b); flex-wrap: wrap; }
+    .order-num  { font-size: 13px; color: var(--dt-color-content-subdued); }
+
+    .customer-row {
+      display: flex; align-items: center; gap: var(--dt-spacing-b);
+      padding: var(--dt-spacing-c) var(--dt-spacing-d);
+      border-bottom: 1px solid var(--dt-color-border-default);
+      font-size: 14px; line-height: 20px;
+    }
+    .cust-label { font-weight: var(--dt-font-weight-bold); color: var(--dt-color-content-default); }
+    .cust-name  { font-weight: var(--dt-font-weight-regular); color: var(--dt-color-content-subdued); }
+
+    /* Customer notes */
+    .notes-area {
+      padding: var(--dt-spacing-c) var(--dt-spacing-d);
+      border-bottom: 1px solid var(--dt-color-border-default);
+      display: flex; flex-direction: column; gap: var(--dt-spacing-b);
+    }
+    .note {
+      display: flex; align-items: flex-start; gap: var(--dt-spacing-b);
+      padding: var(--dt-spacing-b) var(--dt-spacing-c);
+      border-radius: var(--dt-radius-rounded-b);
+      font-size: 13px; line-height: 20px;
+    }
+    .note.no   { background: #ebf6fa; color: #242e30; }
+    .note.info { background: #ebf6fa; color: #242e30; }
+
+    /* Items */
+    .items-section { padding: 0 var(--dt-spacing-d); }
+    .items-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--dt-spacing-d) 0 var(--dt-spacing-c);
+      border-bottom: 1px solid var(--dt-color-border-default);
+    }
+    .items-count {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-black);
+      color: #000;
+    }
+    .badge-row { display: flex; gap: var(--dt-spacing-b); }
+
+    .item-row {
+      display: flex; align-items: flex-start;
+      padding: var(--dt-spacing-c) 0;
+      border-bottom: 1px solid var(--dt-color-border-default);
+      gap: var(--dt-spacing-b);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-qty {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-bold);
+      color: #000;
+      min-width: 32px; padding-top: 0;
+    }
+    .item-detail { flex: 1; }
+    .item-name { font-size: 16px; font-weight: var(--dt-font-weight-bold); color: #000; line-height: 24px; }
+    .item-mod  { font-size: 14px; font-weight: 400; color: #000; margin-top: 0; }
+    .item-prices { text-align: right; }
+    .item-price     { font-size: 16px; font-weight: 400; color: #000; line-height: 24px; }
+    .item-price-mod { font-size: 14px; font-weight: 400; color: #000; }
+
+    /* Subtotal */
+    .subtotal-section { border-top: 1px solid var(--dt-color-border-default); padding: 0 var(--dt-spacing-d); }
+    .sub-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: var(--dt-spacing-b) 0;
+      border-bottom: 1px solid var(--dt-color-border-default);
+      font-size: 16px; font-weight: 400; line-height: 20px; color: var(--dt-color-content-default);
+    }
+    .sub-row:last-child { border-bottom: none; }
+    .sub-row.total { font-weight: var(--dt-font-weight-black); font-size: 16px; }
+
+    /* ── Action bar ── */
+    .action-bar {
+      padding: var(--dt-spacing-c) var(--dt-spacing-d);
+      display: flex; flex-direction: column; gap: var(--dt-spacing-b);
+      border-top: 1px solid var(--dt-color-border-default);
+      background: var(--dt-color-container-default);
+      flex-shrink: 0;
+    }
+
+    /* ── PIE Buttons ── */
+    /* Primary (brand) */
+    .btn-primary {
+      width: 100%; height: 48px;
+      background: var(--dt-color-interactive-brand);
+      color: var(--dt-color-white);
+      border: none;
+      border-radius: var(--dt-radius-rounded-e);
+      font-family: var(--dt-font-family-primary);
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-bold);
       cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: var(--dt-spacing-b);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover  { background: var(--dt-color-orange-30); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* Secondary (ghost) */
+    .btn-secondary {
+      width: 100%; height: 48px;
+      background: var(--dt-color-container-default);
+      color: var(--dt-color-content-default);
+      border: 2px solid var(--dt-color-border-strong);
+      border-radius: var(--dt-radius-rounded-e);
+      font-family: var(--dt-font-family-primary);
+      font-size: 15px;
+      font-weight: var(--dt-font-weight-bold);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: var(--dt-spacing-b);
       transition: background 0.15s;
     }
-    .ok-btn:hover { background: #2D4EC9; }
+    .btn-secondary:hover { background: var(--dt-color-container-subtle); }
 
-    /* ── Demo flow controls ───────────────────────────── */
-    .demo-bar {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 360px;
+    /* ════════════════════════════════════════
+       NOTIFICATION OVERLAY
+    ════════════════════════════════════════ */
+    .notif-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(28, 26, 23, 0.6);
+      z-index: 200;
+      padding: 90px var(--dt-spacing-d) var(--dt-spacing-d);
+      display: flex; flex-direction: column; gap: var(--dt-spacing-d);
+      animation: fadeIn 0.2s ease;
     }
-    .demo-btn {
-      background: white;
-      border: 1.5px solid #AAA;
-      border-radius: 16px;
-      padding: 5px 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #333;
+
+    .notif-card {
+      background: var(--dt-color-container-default);
+      border-radius: var(--dt-radius-rounded-d);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(28,26,23,0.24);
+    }
+    .notif-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--dt-spacing-d);
+      border-bottom: 1px solid var(--dt-color-border-default);
+    }
+    .notif-header-title {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-black);
+      line-height: 20px;
+    }
+
+    /* PIE close button (icon-button variant) */
+    .close-btn {
+      width: 32px; height: 32px;
+      border: none;
+      background: var(--dt-color-container-subtle);
+      border-radius: var(--dt-radius-rounded-e);
+      cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dt-color-content-subdued);
+      transition: background 0.15s;
+    }
+    .close-btn:hover { background: var(--dt-color-container-strong); }
+
+    .notif-item {
+      display: flex; align-items: flex-start; gap: var(--dt-spacing-c);
+      padding: var(--dt-spacing-d);
+    }
+    .err-icon {
+      width: 36px; height: 36px; border-radius: var(--dt-radius-rounded-e);
+      background: var(--dt-color-support-error-tonal);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .notif-body { flex: 1; }
+    .notif-row  { display: flex; justify-content: space-between; align-items: flex-start; }
+    .notif-msg  { font-size: 14px; font-weight: var(--dt-font-weight-extrabold); color: var(--dt-color-content-default); line-height: 20px; }
+    .notif-time { font-size: 12px; color: var(--dt-color-content-subdued); }
+    .notif-sub  { font-size: 13px; color: var(--dt-color-content-subdued); margin-top: 2px; }
+    .notif-ok {
+      display: block; width: 100%;
+      background: var(--dt-color-interactive-brand); color: var(--dt-color-white);
+      border: none; border-radius: var(--dt-radius-rounded-e);
+      padding: var(--dt-spacing-b) var(--dt-spacing-d);
+      font-family: var(--dt-font-family-primary);
+      font-size: 14px; font-weight: var(--dt-font-weight-bold);
+      cursor: pointer; margin-top: var(--dt-spacing-c);
+      transition: background 0.15s;
+    }
+    .notif-ok:hover { background: var(--dt-color-orange-30); }
+
+    /* Tips card */
+    .tips-card {
+      background: var(--dt-color-container-default);
+      border-radius: var(--dt-radius-rounded-d);
+      padding: var(--dt-spacing-d);
+      position: relative;
+      box-shadow: 0 8px 32px rgba(28,26,23,0.24);
+    }
+    .tips-title {
+      font-size: 16px;
+      font-weight: var(--dt-font-weight-black);
+      line-height: 20px;
+      margin-bottom: var(--dt-spacing-c);
+    }
+    .tips-close {
+      position: absolute; top: var(--dt-spacing-c); right: var(--dt-spacing-c);
+      width: 28px; height: 28px; border: none;
+      background: var(--dt-color-container-subtle);
+      border-radius: var(--dt-radius-rounded-e);
+      cursor: pointer; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dt-color-content-subdued);
+    }
+    .tips-close:hover { background: var(--dt-color-container-strong); }
+    .tip-row { display: flex; align-items: flex-start; gap: var(--dt-spacing-c); }
+    .tip-icon {
+      width: 36px; height: 36px; border-radius: var(--dt-radius-rounded-e);
+      background: var(--dt-color-support-brand-tonal);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px;
+    }
+    .tip-text { font-size: 13px; color: var(--dt-color-content-default); line-height: 20px; }
+    .tip-action {
+      display: inline-block; margin-top: var(--dt-spacing-b);
+      background: var(--dt-color-container-subtle); color: var(--dt-color-content-default);
+      font-family: var(--dt-font-family-primary);
+      font-size: 12px; font-weight: var(--dt-font-weight-bold);
+      padding: var(--dt-spacing-a) var(--dt-spacing-c);
+      border-radius: var(--dt-radius-rounded-e);
+      border: 1px solid var(--dt-color-border-strong);
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .demo-btn:hover { background: #1A1A1A; color: white; border-color: #1A1A1A; }
-    .demo-btn.active { background: #F46A00; color: white; border-color: #F46A00; }
+    .tip-action:hover { background: var(--dt-color-container-strong); }
   </style>
 </head>
 <body>
 
-<p class="flow-label">MP Designs – Interactive Prototype</p>
+<div class="phone" id="phone">
 
-<div class="device" id="device">
-
-  <!-- ══════════════════════════════════════════════════
-       SCREEN: HOME
-  ══════════════════════════════════════════════════ -->
+  <!-- ════════════════════════════════════════
+       SCREEN: HOME / ORDERS LIST
+  ════════════════════════════════════════ -->
   <div class="screen active" id="screen-home">
-    <!-- Status bar -->
     <div class="status-bar">
-      <span>9:41</span>
+      <span class="status-time">9:41</span>
       <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 4.5C3.5 2 6 1 8 1s4.5 1 7 3.5"/><path d="M3 7C4.8 5.2 6.3 4.5 8 4.5S11.2 5.2 13 7"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><path d="M22 4v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
       </div>
     </div>
 
-    <!-- App header -->
     <div class="app-header">
-      <div class="header-icon"><div class="hamburger"><span></span><span></span><span></span></div></div>
-      <div class="jet-logo">
-        <img src="jet-logo.svg" style="width:36px;height:36px;object-fit:contain"/>
-      </div>
-      <div class="header-icon bell-wrap" onclick="showCancellation()">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#1A1A1A"/></svg>
-        <div class="bell-dot" id="bell-dot"></div>
-      </div>
+      <button class="icon-btn" onclick="showNotif()">
+        <!-- PIE icon: menu -->
+        <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M15 4.281H1V2.97h14V4.28Zm0 7.438H1v1.312h14V11.72Zm0-4.375H1v1.312h14V7.344Z"/></svg>
+      </button>
+      <!-- JET icon logo -->
+      <svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 226 233" height="28" aria-label="Just Eat Takeaway"><path d="m225.08 112.52c-.71-1.85-10.54-20-28.78-42.77-.461-.552-.752-1.226-.84-1.94-1.089-13.264-2.912-26.458-5.46-39.52-.588-2.683-2.839-4.704-5.57-5l-19-2.29c-.167-.01-.333-.01-.5 0-2.194 0-4 1.806-4 4v6.58c0 .132-.108.24-.24.24-.059-.001-.115-.022-.16-.06-11.856-10.772-24.662-20.452-38.26-28.92-2.777-1.861-6.047-2.85-9.39-2.84-3.342-.009-6.613.98-9.39 2.84-65.49 40.45-101.49 106.08-102.87 109.68-1.515 3.215-.121 7.107 3.09 8.63.379.178.774.319 1.18.42l18.85 3.63c2.546.696 4.419 2.887 4.71 5.51.15 3.33 3.72 77.66 8.19 96.94.755 2.838 3.343 4.829 6.28 4.83h.14c11-.28 21.07-.46 32-.61h.94c1.157-.011 2.105-.963 2.11-2.12v-.05c-.45-6.49-1.4-21.33-2.17-37 0-.39-.05-.88-.07-1.28-.112-1.307-.861-2.479-2-3.13-5.816-3.482-9.524-9.65-9.87-16.42-1-26.06-1.49-56.19-.07-79.76.041-2.051 1.739-3.716 3.79-3.716 2.08 0 3.791 1.711 3.791 3.791 0 .025-.001.05-.001.075v.3c-.93 15.71-1 34.29-.68 52.62.043 2.438 2.061 4.421 4.5 4.421 2.469 0 4.501-2.032 4.501-4.501 0-.027-.001-.053-.001-.08-.34-18.45-.24-37.15.71-52.91.041-2.051 1.739-3.716 3.79-3.716 2.08 0 3.791 1.711 3.791 3.791 0 .025-.001.05-.001.075v.3c-.92 15.63-1 34.1-.68 52.33.038 2.442 2.058 4.431 4.5 4.431 2.469 0 4.501-2.032 4.501-4.501 0-.023-.001-.047-.001-.07-.34-18.37-.24-37 .71-52.65.041-2.051 1.739-3.716 3.79-3.716 2.08 0 3.791 1.711 3.791 3.791 0 .025-.001.05-.001.075v.3c-1.35 22.92-.91 51.92 0 77.37v.88c.009 6.697-3.297 12.983-8.82 16.77-.989.69-1.609 1.796-1.68 3s-.46 3.91 1.26 22.84c.81 8.27 1.42 14 1.71 16.59.131.997.994 1.749 2 1.74h28.6l10.69.09c1.012.007 1.879-.755 2-1.76 2.48-22.69 3.06-35.44 3.06-35.44-.028-1.119-.887-2.056-2-2.18l-13-1.79c-1.762-.219-3.23-1.474-3.72-3.18-.158-.654-.212-1.329-.16-2 5.19-75.67 30.12-101.14 30.12-101.14.371-.371.776-.706 1.21-1 .683-.496 1.506-.764 2.351-.764 1.281 0 2.487.616 3.239 1.654.197.275.358.574.48.89.182.591.289 1.202.32 1.82 2.15 23.77 1.1 64.23-.23 95.79-1.13 26.79-2.5 47.82-2.5 47.82 0 .856.704 1.56 1.56 1.56 7.08.12 14 .26 21.44.45h.14c2.938.003 5.529-1.99 6.28-4.83 4.47-19.28 8-93.61 8.19-96.94.289-2.624 2.163-4.817 4.71-5.51l18.85-3.63c3.445-.873 5.565-4.423 4.7-7.87-.107-.406-.251-.8-.43-1.18z" fill="#fd7900" fill-rule="nonzero"/></svg>
+      <button class="icon-btn has-notif" onclick="showNotif()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
     </div>
 
-    <!-- Tab section -->
-    <div class="tab-section">
-      <h2>Your orders</h2>
-      <div class="tabs">
-        <div class="tab active" id="tab-prepare" onclick="switchTab('prepare')">Prepare (<span id="cnt-prepare">0</span>)</div>
-        <div class="tab" id="tab-handover" onclick="switchTab('handover')">Handover (<span id="cnt-handover">0</span>)</div>
-        <div class="tab" id="tab-done" onclick="switchTab('done')">Done (<span id="cnt-done">0</span>)</div>
-      </div>
+    <div class="section-heading">
+      <h1>Your orders</h1>
     </div>
 
-    <!-- Content -->
-    <div class="content" id="home-content">
-      <!-- dynamically rendered -->
+    <div class="tab-bar">
+      <button class="tab active" id="tab-prepare"  onclick="switchTab('prepare')">Prepare (4)</button>
+      <button class="tab"        id="tab-handover" onclick="switchTab('handover')">Handover (2)</button>
+      <button class="tab"        id="tab-done"     onclick="switchTab('done')">Done (2)</button>
     </div>
 
-    <!-- Scheduled orders accordion -->
-    <div id="sched-section" style="display:none">
-      <div class="sched-bar" onclick="toggleSched()">
-        <div class="sched-left">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="#F46A00"/></svg>
-          <span>Scheduled orders (<span id="sched-count">1</span>)</span>
-        </div>
-        <span class="sched-chevron" id="sched-chevron">▼</span>
-      </div>
-      <div class="sched-expanded" id="sched-expanded">
-        <div class="sched-order-card">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="#F46A00"/></svg>
-          <div style="flex:1">
-            <div style="font-weight:700;font-size:13px">Tweede Jan Steenstraat 11</div>
-            <div style="font-size:12px;color:#777">#987 654 321</div>
+    <div class="scroll-content" id="home-scroll">
+      <!-- Prepare – 4 orders at different countdown states -->
+      <div id="pane-prepare" style="padding-top:0">
+
+        <!-- ① 45 min – full green ring (just accepted) -->
+        <div class="order-card" id="ord-1" onclick="openOrder('ord-1','prepare')">
+          <div class="ring-timer">
+            <!-- C = 2π×20 = 125.66 -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="0"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#242e30">45</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
           </div>
-          <span class="sched-time">14:30</span>
+          <div class="order-info">
+            <div class="order-addr-wrap">Eerste Helmersstraat 56,<br>2054 DJ, Amsterd...</div>
+            <div class="order-sub">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 8 1Zm0 9.97a4.47 4.47 0 1 1 0-8.94 4.47 4.47 0 0 1 0 8.94Z"/><path d="M10.406 10.875 7.344 7.812V4.031h1.312v3.232l2.675 2.675-.925.937Z"/></svg>
+              <span>16:10</span>
+              <span>#121 345 922</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-truffle-55)"><path d="M2 2h5.5v5.5H2zm6.5 0H14v5.5H8.5zM2 8.5h5.5V14H2zm6.5 0H14V14H8.5z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-truffle-55)"><path d="M8 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 8 1Zm-.656 7.97V5.344h1.312v3.624H7.344Zm0-4.938V2.7h1.312v1.332H7.344Z"/></svg>
+            </div>
+          </div>
+          <div class="card-action" onclick="moveToHandover('ord-1', event)">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAk1JREFUeAG9Vc11m0AQnlkJP+XFslEHdBC5gtgdpIOYU/ApcgWSK7B8Mi8XU0I6kEogFYQOtLHsmAixk1lAEiCE4JB8l2WZ2fn5ZnYW4B8DoSXenJ7VRK/X60mcStltokwj03wJf38loOs1xFaTM6x/x8vkqAMd8Wv4OuNPS6dLAAGvwbFzHEyic9RBDPGMtHFEn0jdnrnrObTAXg1SOsJhulMf+c+EtSTFaKMQMq/bd8M5tHHwfHPyCZV6AkQTGoAzs8/cyKvTKVAkiO5JG0fw+bQ8YHXI8soAnh3j51ZNwcP5t2i6dbDgYpLuEKaj/xhdVBlYOt0xZ3epvxHhlvW8nPFrpsPa7FGkLGwpWozA7L5xBBydTh2hExQDj3UXPWWH7FOmZun0EmdKxUOBNE6pxbu+u5psHZUiZAGOoR4PfTcavdwYn4nAK8nmLLvK/9jrouUXY6GzQECvmAFZvFwmdwDhOxsfZQKZ6oPHWdlle4Uia5ogBF1kefq4ssuy7h9jRrrIG+NMBxJJQrg/NHVEfmOsDCuLyi8rDqZp8XV9tGFWutJcK5F1G9GwykEhA0WKCynYPv6CAyj3vRDgc0sCiV0HHcxAxCJR4mR9aIjoJAqSDwIzobjOwSYKzAZVE2jqNpfSWL23ah0wPqTBFO/AUYh0uqp1ZO2L8shGQLfBOM6DCH8kxjpo1TvQLch454YBtABTKlNHyirLdrMovQNaWy4dYwYtoGcQJSueV8h2aDgqqsGFXmPnYlDKfu/6NX3Uywj5kR/wIw//G38Bb77qAZYX/zgAAAAASUVORK5CYII=" width="18" height="18" style="display:block; object-fit:contain;" alt="handover">
+          </div>
         </div>
+
+        <!-- ② 22 min – partial green ring -->
+        <div class="order-card" id="ord-2" onclick="openOrder('ord-2','prepare')">
+          <div class="ring-timer">
+            <!-- offset = 125.66 × (1 − 22/45) = 64.2 -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="64.2"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#242e30">22</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap">Zommerdijkstraat 10-5,<br>1079 XA</div>
+            <div class="order-sub">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 8 1Zm0 9.97a4.47 4.47 0 1 1 0-8.94 4.47 4.47 0 0 1 0 8.94Z"/><path d="M10.406 10.875 7.344 7.812V4.031h1.312v3.232l2.675 2.675-.925.937Z"/></svg>
+              <span>16:25</span>
+              <span>#121 345 900</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-truffle-55)"><path d="M2 2h5.5v5.5H2zm6.5 0H14v5.5H8.5zM2 8.5h5.5V14H2zm6.5 0H14V14H8.5z"/></svg>
+            </div>
+          </div>
+          <div class="card-action" onclick="moveToHandover('ord-2', event)">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAk1JREFUeAG9Vc11m0AQnlkJP+XFslEHdBC5gtgdpIOYU/ApcgWSK7B8Mi8XU0I6kEogFYQOtLHsmAixk1lAEiCE4JB8l2WZ2fn5ZnYW4B8DoSXenJ7VRK/X60mcStltokwj03wJf38loOs1xFaTM6x/x8vkqAMd8Wv4OuNPS6dLAAGvwbFzHEyic9RBDPGMtHFEn0jdnrnrObTAXg1SOsJhulMf+c+EtSTFaKMQMq/bd8M5tHHwfHPyCZV6AkQTGoAzs8/cyKvTKVAkiO5JG0fw+bQ8YHXI8soAnh3j51ZNwcP5t2i6dbDgYpLuEKaj/xhdVBlYOt0xZ3epvxHhlvW8nPFrpsPa7FGkLGwpWozA7L5xBBydTh2hExQDj3UXPWWH7FOmZun0EmdKxUOBNE6pxbu+u5psHZUiZAGOoR4PfTcavdwYn4nAK8nmLLvK/9jrouUXY6GzQECvmAFZvFwmdwDhOxsfZQKZ6oPHWdlle4Uia5ogBF1kefq4ssuy7h9jRrrIG+NMBxJJQrg/NHVEfmOsDCuLyi8rDqZp8XV9tGFWutJcK5F1G9GwykEhA0WKCynYPv6CAyj3vRDgc0sCiV0HHcxAxCJR4mR9aIjoJAqSDwIzobjOwSYKzAZVE2jqNpfSWL23ah0wPqTBFO/AUYh0uqp1ZO2L8shGQLfBOM6DCH8kxjpo1TvQLch454YBtABTKlNHyirLdrMovQNaWy4dYwYtoGcQJSueV8h2aDgqqsGFXmPnYlDKfu/6NX3Uywj5kR/wIw//G38Bb77qAZYX/zgAAAAASUVORK5CYII=" width="18" height="18" style="display:block; object-fit:contain;" alt="handover">
+          </div>
+        </div>
+
+        <!-- ③ 10 min – depleted yellow ring -->
+        <div class="order-card" id="ord-3" onclick="openOrder('ord-3','prepare')">
+          <div class="ring-timer">
+            <!-- offset = 125.66 × (1 − 10/45) = 97.7 -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-yellow)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="97.7"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#242e30">10</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap">Rozengracht 204,<br>1016 NK</div>
+            <div class="order-sub">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 8 1Zm0 9.97a4.47 4.47 0 1 1 0-8.94 4.47 4.47 0 0 1 0 8.94Z"/><path d="M10.406 10.875 7.344 7.812V4.031h1.312v3.232l2.675 2.675-.925.937Z"/></svg>
+              <span>16:38</span>
+              <span>#121 345 887</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-truffle-55)"><path d="M2 2h5.5v5.5H2zm6.5 0H14v5.5H8.5zM2 8.5h5.5V14H2zm6.5 0H14V14H8.5z"/></svg>
+            </div>
+          </div>
+          <div class="card-action" onclick="moveToHandover('ord-3', event)">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAk1JREFUeAG9Vc11m0AQnlkJP+XFslEHdBC5gtgdpIOYU/ApcgWSK7B8Mi8XU0I6kEogFYQOtLHsmAixk1lAEiCE4JB8l2WZ2fn5ZnYW4B8DoSXenJ7VRK/X60mcStltokwj03wJf38loOs1xFaTM6x/x8vkqAMd8Wv4OuNPS6dLAAGvwbFzHEyic9RBDPGMtHFEn0jdnrnrObTAXg1SOsJhulMf+c+EtSTFaKMQMq/bd8M5tHHwfHPyCZV6AkQTGoAzs8/cyKvTKVAkiO5JG0fw+bQ8YHXI8soAnh3j51ZNwcP5t2i6dbDgYpLuEKaj/xhdVBlYOt0xZ3epvxHhlvW8nPFrpsPa7FGkLGwpWozA7L5xBBydTh2hExQDj3UXPWWH7FOmZun0EmdKxUOBNE6pxbu+u5psHZUiZAGOoR4PfTcavdwYn4nAK8nmLLvK/9jrouUXY6GzQECvmAFZvFwmdwDhOxsfZQKZ6oPHWdlle4Uia5ogBF1kefq4ssuy7h9jRrrIG+NMBxJJQrg/NHVEfmOsDCuLyi8rDqZp8XV9tGFWutJcK5F1G9GwykEhA0WKCynYPv6CAyj3vRDgc0sCiV0HHcxAxCJR4mR9aIjoJAqSDwIzobjOwSYKzAZVE2jqNpfSWL23ah0wPqTBFO/AUYh0uqp1ZO2L8shGQLfBOM6DCH8kxjpo1TvQLch454YBtABTKlNHyirLdrMovQNaWy4dYwYtoGcQJSueV8h2aDgqqsGFXmPnYlDKfu/6NX3Uywj5kR/wIw//G38Bb77qAZYX/zgAAAAASUVORK5CYII=" width="18" height="18" style="display:block; object-fit:contain;" alt="handover">
+          </div>
+        </div>
+
+        <!-- ④ -5 min – full red ring (late) -->
+        <div class="order-card" id="ord-4" onclick="openOrder('ord-4','prepare')">
+          <div class="ring-timer">
+            <!-- full red ring, late order -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-red-5)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-red)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="0"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#cc0300">-5</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap">Van Baerlestraat 56,<br>1071 BB</div>
+            <div class="order-sub">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 8 1Zm0 9.97a4.47 4.47 0 1 1 0-8.94 4.47 4.47 0 0 1 0 8.94Z"/><path d="M10.406 10.875 7.344 7.812V4.031h1.312v3.232l2.675 2.675-.925.937Z"/></svg>
+              <span>16:45</span>
+              <span>#121 345 871</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-truffle-55)"><path d="M2 2h5.5v5.5H2zm6.5 0H14v5.5H8.5zM2 8.5h5.5V14H2zm6.5 0H14V14H8.5z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="var(--dt-color-red)"><path d="M8 1.478A6.522 6.522 0 1 0 8 14.52 6.522 6.522 0 0 0 8 1.478Zm-.656 9.844V7.344h1.312v3.978H7.344Zm0-5.29V4.7h1.312v1.332H7.344Z"/></svg>
+            </div>
+          </div>
+          <div class="card-action" style="border-color:var(--dt-color-red-10); color:var(--dt-color-red);" onclick="moveToHandover('ord-4', event)">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAk1JREFUeAG9Vc11m0AQnlkJP+XFslEHdBC5gtgdpIOYU/ApcgWSK7B8Mi8XU0I6kEogFYQOtLHsmAixk1lAEiCE4JB8l2WZ2fn5ZnYW4B8DoSXenJ7VRK/X60mcStltokwj03wJf38loOs1xFaTM6x/x8vkqAMd8Wv4OuNPS6dLAAGvwbFzHEyic9RBDPGMtHFEn0jdnrnrObTAXg1SOsJhulMf+c+EtSTFaKMQMq/bd8M5tHHwfHPyCZV6AkQTGoAzs8/cyKvTKVAkiO5JG0fw+bQ8YHXI8soAnh3j51ZNwcP5t2i6dbDgYpLuEKaj/xhdVBlYOt0xZ3epvxHhlvW8nPFrpsPa7FGkLGwpWozA7L5xBBydTh2hExQDj3UXPWWH7FOmZun0EmdKxUOBNE6pxbu+u5psHZUiZAGOoR4PfTcavdwYn4nAK8nmLLvK/9jrouUXY6GzQECvmAFZvFwmdwDhOxsfZQKZ6oPHWdlle4Uia5ogBF1kefq4ssuy7h9jRrrIG+NMBxJJQrg/NHVEfmOsDCuLyi8rDqZp8XV9tGFWutJcK5F1G9GwykEhA0WKCynYPv6CAyj3vRDgc0sCiV0HHcxAxCJR4mR9aIjoJAqSDwIzobjOwSYKzAZVE2jqNpfSWL23ah0wPqTBFO/AUYh0uqp1ZO2L8shGQLfBOM6DCH8kxjpo1TvQLch454YBtABTKlNHyirLdrMovQNaWy4dYwYtoGcQJSueV8h2aDgqqsGFXmPnYlDKfu/6NX3Uywj5kR/wIw//G38Bb77qAZYX/zgAAAAASUVORK5CYII=" width="18" height="18" style="display:block; object-fit:contain;" alt="handover">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Handover – 2 orders ready for pickup -->
+      <div id="pane-handover" style="display:none; padding-top:4px;">
+
+        <!-- H1: 18 min – green ring, awaiting driver -->
+        <div class="order-card" id="ord-h1" onclick="openOrder('ord-h1','handover')">
+          <div class="ring-timer">
+            <!-- offset = 125.66 × (1 − 18/45) = 75.4 -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="75.4"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#242e30">18</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap">Keizersgracht 432,<br>1016 GD</div>
+            <div class="order-sub">
+              <span>#121 345 855</span>
+            </div>
+          </div>
+          <div class="card-action done-action" onclick="moveToDone('ord-h1', event)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 8.5 6.5 12.5 13.5 4.5"/></svg>
+          </div>
+        </div>
+
+        <!-- H2: 6 min – yellow ring, almost pickup time -->
+        <div class="order-card" id="ord-h2" onclick="openOrder('ord-h2','handover')">
+          <div class="ring-timer">
+            <!-- offset = 125.66 × (1 − 6/45) = 108.9 -->
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-yellow)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="108.9"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <text x="28" y="23" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#242e30">6</text>
+              <text x="28" y="33" text-anchor="middle" dominant-baseline="central" font-size="9"  font-weight="400" fill="#8c867e">min</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap">Damstraat 12,<br>1012 JN</div>
+            <div class="order-sub">
+              <span>#121 345 840</span>
+            </div>
+          </div>
+          <div class="card-action done-action" onclick="moveToDone('ord-h2', event)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 8.5 6.5 12.5 13.5 4.5"/></svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Done – 2 completed orders -->
+      <div id="pane-done" style="display:none; padding-top:4px;">
+
+        <!-- D1: completed, green checkmark + time ring -->
+        <div class="order-card" id="done-1" onclick="openOrder('done-1','done')">
+          <div class="ring-timer">
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-green-5)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="0"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <polyline points="20,24 24,28 33,18" fill="none" stroke="var(--dt-color-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="28" y="34" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="var(--dt-color-green)" font-family="JETSansDigital,Arial,sans-serif">15:42</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap" style="white-space:normal;">Herengracht 100, 1015 BS, Amsterdam, Noord-Holland</div>
+            <div class="order-sub">
+              <span>#121 345 810</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- D2: completed, green checkmark + time ring -->
+        <div class="order-card" id="done-2" onclick="openOrder('done-2','done')">
+          <div class="ring-timer">
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-green-5)" stroke-width="4"/>
+              <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+                stroke-dasharray="125.66" stroke-dashoffset="0"
+                stroke-linecap="round" transform="rotate(-90 28 28)"/>
+              <polyline points="20,24 24,28 33,18" fill="none" stroke="var(--dt-color-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="28" y="34" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="var(--dt-color-green)" font-family="JETSansDigital,Arial,sans-serif">15:28</text>
+            </svg>
+          </div>
+          <div class="order-info">
+            <div class="order-addr-wrap" style="white-space:normal;">Prinsengracht 263, 1016 GV, Amsterdam, Noord-Holland</div>
+            <div class="order-sub">
+              <span>#121 345 798</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <!-- Bottom nav -->
-    <div class="bottom-nav">
-      <div class="nav-btn" onclick="goBack()">◁</div>
-      <div class="nav-btn">○</div>
-      <div class="nav-btn">□</div>
+    <div class="android-nav">
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13L5 8l5-5"/></svg></div>
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/></svg></div>
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="1.5"/></svg></div>
     </div>
-  </div>
 
-  <!-- ══════════════════════════════════════════════════
-       SCREEN: ORDER DETAILS (PREPARE)
-  ══════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-prepare-details">
+    <!-- ── New Order bottom sheet (tap order card → Accept to open) ── -->
+    <div class="modal-backdrop" id="new-order-modal" style="display:none;">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title-row"><div class="modal-title">Delivery</div></div>
+        <div class="timer-control-row">
+          <button class="ctrl-btn" onclick="adjTimer(-5)">−</button>
+          <div class="timer-big"><div class="num" id="timer-num">45</div><div class="unit">mins</div></div>
+          <button class="ctrl-btn" onclick="adjTimer(5)">+</button>
+        </div>
+        <div class="modal-accept-row">
+          <button class="btn-primary" onclick="acceptOrder()">Accept</button>
+        </div>
+        <div class="modal-scroll">
+          <div class="summary-row">
+            <span class="summary-label">Oliver S.</span>
+            <span class="tag tag-positive">New customer</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-sub">1016 · Rozengracht 204, 1016 NK</span>
+          </div>
+          <div class="summary-row">
+            <span class="price-big">€25.50</span>
+            <span class="tag-paid"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 11 8"><rect x=".5" y=".5" width="10" height="7" rx=".8" fill="white"/><rect x=".5" y="2.2" width="10" height="1.5" fill="#aaa"/><rect x="1.5" y="4.2" width="2.5" height="1.8" rx=".4" fill="#aaa"/></svg></span>Paid online</span>
+          </div>
+          <div class="items-label">Items</div>
+          <div class="modal-item"><span class="modal-item-name">2 × Maestro Burger</span><span class="modal-item-price">€ 10,00</span></div>
+          <div class="modal-item"><span class="modal-item-name">2 × Coca-Cola 0,5L</span><span class="modal-item-price">€ 4,60</span></div>
+          <div class="modal-item"><span class="modal-item-name">1 × Cheesecake New-York</span><span class="modal-item-price">€ 7,00</span></div>
+          <div class="modal-item"><span class="modal-item-name">1 × Fries</span><span class="modal-item-price">€ 7,00</span></div>
+          <div class="see-more">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 10.664 2.82 5.044l-.945.901 5.309 5.621a1.164 1.164 0 0 0 1.636 0l5.345-5.565-.962-.875L8 10.664Z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /screen-home -->
+
+
+  <!-- ════════════════════════════════════════
+       SCREEN: PREPARE DETAIL
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-prepare-detail">
     <div class="status-bar">
-      <span>9:41</span>
+      <span class="status-time">9:41</span>
       <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><path d="M22 4v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
       </div>
     </div>
-    <div class="back-header">
-      <div class="back-btn" onclick="navigateBack('screen-home')">‹</div>
-      <span class="back-header-title">Prepare</span>
-      <div class="header-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#1A1A1A"/></svg>
-      </div>
+    <div class="page-header">
+      <button class="icon-btn" onclick="goBack()">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13L5 8l5-5"/></svg>
+      </button>
+      <span class="page-title">Prepare</span>
+      <button class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
     </div>
 
-    <div class="details-scroll">
-      <!-- Order summary header -->
-      <div class="details-order-top">
-        <div style="position:relative;width:58px;height:58px;flex-shrink:0">
-          <svg width="58" height="58" style="transform:rotate(-90deg)">
-            <circle class="timer-track" cx="29" cy="29" r="24"/>
-            <circle class="timer-ring" cx="29" cy="29" r="24" stroke="#3D8C40"
-              stroke-dasharray="150.8" stroke-dashoffset="6"/>
-          </svg>
-          <div class="timer-label">
-            <span class="timer-num">45</span>
-            <span class="timer-unit">min</span>
+    <div class="scroll-content" id="prepare-detail-scroll">
+      <div class="addr-block">
+        <div class="detail-ring"><svg viewBox="0 0 68 68" width="68" height="68">
+          <circle cx="34" cy="34" r="26" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+          <circle cx="34" cy="34" r="26" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+            stroke-dasharray="163.36" stroke-dashoffset="0"
+            stroke-linecap="round" transform="rotate(-90 34 34)"/>
+          <text x="34" y="30" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#242e30" font-family="JETSansDigital,Arial,sans-serif">45</text>
+          <text x="34" y="43" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#242e30" font-family="JETSansDigital,Arial,sans-serif">min</text>
+        </svg></div>
+        <div class="addr-info">
+          <div class="addr-main">Eerste Helmersstraat 56, 2054 DJ, Amsterdam, Noord-Holland</div>
+          <div class="addr-meta">
+            <span class="order-num">#123 456 789</span>
+            <span class="tag-delivery"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 16 12" fill="white"><path d="M14 6h-.5L12 3H9L7.5 6H5C3.9 6 3 6.9 3 8v.5H2v1h1.1c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2h3c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2H16V8.5C16 7.1 14.9 6 13.5 6H14zm-8.3 4.8c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm8 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg></span>Delivery</span>
           </div>
         </div>
-        <div class="details-info">
-          <div class="details-title">Eerste Helmersstraat 56,<br>2054 DJ, Amsterdam,<br>Noord-Holland</div>
-          <div class="details-meta">
-            <span>#123 456 789</span>
-            <span style="display:flex;align-items:center;gap:3px">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#555"/></svg>
-              Delivery
-            </span>
+        <button class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg>
+        </button>
+      </div>
+      <div class="customer-row">
+        <span style="background:#f0ece6;color:#242e30;font-size:12px;font-weight:400;padding:3px 10px;border-radius:50rem;flex-shrink:0;">Repeat customer</span>
+        <span style="font-weight:700;color:#000;font-size:16px;">Oliver S.</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="#f36805" style="margin-left:auto;flex-shrink:0;"><path d="M8 10.664 2.82 5.044l-.945.901 5.309 5.621a1.164 1.164 0 0 0 1.636 0l5.345-5.565-.962-.875L8 10.664Z"/></svg>
+      </div>
+
+      <div class="items-section">
+        <div class="items-header">
+          <span class="items-count">7 items</span>
+          <div class="badge-row">
+            <span class="tag-order"><span class="tag-icon-box"><svg width="10" height="11" viewBox="0 0 10 11" fill="white"><rect x="1.5" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M1 2.5Q0 3.5 0 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q4.5 3.5 3.5 2.5z"/><rect x="7" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M6.5 2.5Q5.5 3.5 5.5 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q10 3.5 9 2.5z"/></svg></span>Alcohol</span>
+            <span class="tag-unpaid"><span class="tag-icon-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="white"><rect x="0" y="2" width="10" height="6" rx="1"/><path d="M0.5 2V1.2Q0.5 0.2 1.5 0.2H6Q8.2 0.2 9.5 2z"/></svg></span>Unpaid £7.95</span>
           </div>
         </div>
-        <div class="details-more">⋮</div>
-      </div>
-
-      <div class="cust-pill-row">
-        <span class="cust-pill">Repeat customer</span>
-        <span class="cust-pill-name">Oliver S.</span>
-        <span class="cust-pill-chev">▾</span>
-      </div>
-
-      <!-- Items header -->
-      <div class="items-header-row">
-        <span class="items-count">7 items</span>
-        <div class="item-tags">
-          <span class="itag itag-alcohol">🍺 Alcohol</span>
-          <span class="itag itag-unpaid">⚡ Unpaid £7.95</span>
+        <div class="item-row">
+          <span class="item-qty">2 x</span>
+          <div class="item-detail"><div class="item-name">Maestro Burger</div><div class="item-mod">+ Extra onions</div></div>
+          <div class="item-prices"><div class="item-price">€ 10,00</div><div class="item-price-mod">€ 2,00</div></div>
+        </div>
+        <div class="item-row">
+          <span class="item-qty">2 x</span>
+          <div class="item-detail"><div class="item-name">Fries</div><div class="item-mod">+ Truffle mayo</div></div>
+          <div class="item-prices"><div class="item-price">€ 7,00</div><div class="item-price-mod">€ 2,00</div></div>
+        </div>
+        <div class="item-row">
+          <span class="item-qty">2 x</span>
+          <div class="item-detail"><div class="item-name">Coca-Cola 0,5L</div></div>
+          <div class="item-prices"><div class="item-price">€ 4,60</div></div>
+        </div>
+        <div class="item-row">
+          <span class="item-qty">1</span>
+          <div class="item-detail"><div class="item-name">Cheesecake New-York</div></div>
+          <div class="item-prices"><div class="item-price">€ 7,00</div></div>
         </div>
       </div>
-
-      <!-- Item list -->
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Maestro Burger</span><span>€ 10,00</span></div>
-      <div class="item-addon"><span>+ Extra onions</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Fries</span><span>€ 7,00</span></div>
-      <div class="item-addon"><span>+ Truffle mayo</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Coca-Cola 0,5L</span><span>€ 4,60</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>1 Cheesecake New-York</span><span>€ 7,00</span></div>
-      <div class="item-divider"></div>
-      <div style="height:8px"></div>
     </div>
 
-    <!-- Actions -->
-    <div class="btm-actions">
-      <button class="btn-primary" onclick="doHandover()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.99l-7.01.01L15 9H9v2h4.12l-1.5 6H4V9H2v10h20l-1.5-4.01zM10 4l2 2 2-2-2-2-2 2z" fill="white"/></svg>
+    <div class="action-bar">
+      <button class="btn-primary" onclick="openOrder(currentOrderId,'handover')">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAk1JREFUeAG9Vc11m0AQnlkJP+XFslEHdBC5gtgdpIOYU/ApcgWSK7B8Mi8XU0I6kEogFYQOtLHsmAixk1lAEiCE4JB8l2WZ2fn5ZnYW4B8DoSXenJ7VRK/X60mcStltokwj03wJf38loOs1xFaTM6x/x8vkqAMd8Wv4OuNPS6dLAAGvwbFzHEyic9RBDPGMtHFEn0jdnrnrObTAXg1SOsJhulMf+c+EtSTFaKMQMq/bd8M5tHHwfHPyCZV6AkQTGoAzs8/cyKvTKVAkiO5JG0fw+bQ8YHXI8soAnh3j51ZNwcP5t2i6dbDgYpLuEKaj/xhdVBlYOt0xZ3epvxHhlvW8nPFrpsPa7FGkLGwpWozA7L5xBBydTh2hExQDj3UXPWWH7FOmZun0EmdKxUOBNE6pxbu+u5psHZUiZAGOoR4PfTcavdwYn4nAK8nmLLvK/9jrouUXY6GzQECvmAFZvFwmdwDhOxsfZQKZ6oPHWdlle4Uia5ogBF1kefq4ssuy7h9jRrrIG+NMBxJJQrg/NHVEfmOsDCuLyi8rDqZp8XV9tGFWutJcK5F1G9GwykEhA0WKCynYPv6CAyj3vRDgc0sCiV0HHcxAxCJR4mR9aIjoJAqSDwIzobjOwSYKzAZVE2jqNpfSWL23ah0wPqTBFO/AUYh0uqp1ZO2L8shGQLfBOM6DCH8kxjpo1TvQLch454YBtABTKlNHyirLdrMovQNaWy4dYwYtoGcQJSueV8h2aDgqqsGFXmPnYlDKfu/6NX3Uywj5kR/wIw//G38Bb77qAZYX/zgAAAAASUVORK5CYII=" width="18" height="18" style="display:block;filter:brightness(0) invert(1);" alt="">
         Handover
       </button>
       <button class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" fill="#1A1A1A"/></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M13.25 4.25H11V2.75A.75.75 0 0 0 10.25 2h-4.5A.75.75 0 0 0 5 2.75v1.5H2.75A.75.75 0 0 0 2 5v6.25a.75.75 0 0 0 .75.75H4V14h8v-2h1.25a.75.75 0 0 0 .75-.75V5a.75.75 0 0 0-.75-.75ZM6.5 3.5h3V4.25h-3V3.5Zm4 9H5.5V9.5h5V12.5Zm1.75-3.25H2.75v-3.5h10.5v3.5Z"/></svg>
         Print receipt
       </button>
     </div>
-
-    <div class="bottom-nav">
-      <div class="nav-btn" onclick="navigateBack('screen-home')">◁</div>
-      <div class="nav-btn">○</div>
-      <div class="nav-btn">□</div>
+    <div class="android-nav">
+      <div class="nav-btn" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13L5 8l5-5"/></svg></div>
+      <div class="nav-btn" onclick="goHome()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/></svg></div>
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="1.5"/></svg></div>
     </div>
-  </div>
+  </div><!-- /screen-prepare-detail -->
 
-  <!-- ══════════════════════════════════════════════════
-       SCREEN: ORDER DETAILS (HANDOVER)
-  ══════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-handover-details">
+
+  <!-- ════════════════════════════════════════
+       SCREEN: HANDOVER DETAIL
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-handover-detail">
     <div class="status-bar">
-      <span>9:41</span>
+      <span class="status-time">9:41</span>
       <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><path d="M22 4v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
       </div>
     </div>
-    <div class="back-header">
-      <div class="back-btn" onclick="navigateBack('screen-home')">‹</div>
-      <span class="back-header-title">Handover</span>
-      <div class="header-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#1A1A1A"/></svg>
-      </div>
+    <div class="page-header">
+      <button class="icon-btn" onclick="goBack()">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13L5 8l5-5"/></svg>
+      </button>
+      <span class="page-title">Handover</span>
+      <button class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
     </div>
 
-    <div class="details-scroll">
-      <div class="details-order-top">
-        <div style="position:relative;width:58px;height:58px;flex-shrink:0">
-          <svg width="58" height="58" style="transform:rotate(-90deg)">
-            <circle class="timer-track" cx="29" cy="29" r="24"/>
-            <circle class="timer-ring" cx="29" cy="29" r="24" stroke="#F4A700"
-              stroke-dasharray="150.8" stroke-dashoffset="112"/>
-          </svg>
-          <div class="timer-label">
-            <span class="timer-num">9</span>
-            <span class="timer-unit">min</span>
+    <div class="scroll-content" id="handover-detail-scroll">
+      <div class="addr-block">
+        <div class="detail-ring"><svg viewBox="0 0 68 68" width="68" height="68">
+          <circle cx="34" cy="34" r="26" fill="white" stroke="var(--dt-color-truffle-20)" stroke-width="4"/>
+          <circle cx="34" cy="34" r="26" fill="none" stroke="var(--dt-color-yellow)" stroke-width="4"
+            stroke-dasharray="163.36" stroke-dashoffset="130"
+            stroke-linecap="round" transform="rotate(-90 34 34)"/>
+          <text x="34" y="30" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#242e30" font-family="JETSansDigital,Arial,sans-serif">9</text>
+          <text x="34" y="43" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#242e30" font-family="JETSansDigital,Arial,sans-serif">min</text>
+        </svg></div>
+        <div class="addr-info">
+          <div class="addr-main">Eerste Helmersstraat 56, 2054 DJ, Amsterdam, Noord-Holland</div>
+          <div class="addr-meta">
+            <span class="order-num">#123 456 789</span>
+            <span class="tag-delivery"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 16 12" fill="white"><path d="M14 6h-.5L12 3H9L7.5 6H5C3.9 6 3 6.9 3 8v.5H2v1h1.1c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2h3c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2H16V8.5C16 7.1 14.9 6 13.5 6H14zm-8.3 4.8c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm8 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg></span>Delivery</span>
           </div>
         </div>
-        <div class="details-info">
-          <div class="details-title">Eerste Helmersstraat 56,<br>2054 DJ, Amsterdam,<br>Noord-Holland</div>
-          <div class="details-meta">
-            <span>#123 456 789</span>
-            <span style="display:flex;align-items:center;gap:3px">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#555"/></svg>
-              Delivery
-            </span>
+        <button class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg>
+        </button>
+      </div>
+
+      <div class="customer-row">
+        <span style="background:#f0ece6;color:#242e30;font-size:12px;font-weight:400;padding:3px 10px;border-radius:50rem;flex-shrink:0;">Repeat customer</span>
+        <span style="font-weight:700;color:#000;font-size:16px;">Oliver S.</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="#f36805" style="margin-left:auto;flex-shrink:0;"><path d="M8 10.664 2.82 5.044l-.945.901 5.309 5.621a1.164 1.164 0 0 0 1.636 0l5.345-5.565-.962-.875L8 10.664Z"/></svg>
+      </div>
+
+      <div class="notes-area">
+        <div class="note no">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1.478A6.523 6.523 0 1 0 8 14.524 6.523 6.523 0 0 0 8 1.478ZM5.596 5.596a.656.656 0 0 1 .927 0L8 7.073l1.477-1.477a.656.656 0 1 1 .927.927L8.927 8l1.477 1.477a.656.656 0 1 1-.927.927L8 8.927 6.523 10.404a.656.656 0 1 1-.927-.927L7.073 8 5.596 6.523a.656.656 0 0 1 0-.927Z" clip-rule="evenodd"/></svg>
+          No mayo please
+        </div>
+        <div class="note info">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1.478A6.523 6.523 0 1 0 8 14.524 6.523 6.523 0 0 0 8 1.478Zm-.656 9.844V7.344h1.312v3.978H7.344Zm0-5.29V4.7h1.312v1.331H7.344Z" clip-rule="evenodd"/></svg>
+          I have COVID, please leave it on doorstep (Tip in envelope)
+        </div>
+      </div>
+
+      <div class="items-section">
+        <div class="items-header">
+          <span class="items-count">7 items</span>
+          <div class="badge-row">
+            <span class="tag-order"><span class="tag-icon-box"><svg width="10" height="11" viewBox="0 0 10 11" fill="white"><rect x="1.5" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M1 2.5Q0 3.5 0 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q4.5 3.5 3.5 2.5z"/><rect x="7" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M6.5 2.5Q5.5 3.5 5.5 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q10 3.5 9 2.5z"/></svg></span>Alcohol</span>
+            <span class="tag-unpaid"><span class="tag-icon-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="white"><rect x="0" y="2" width="10" height="6" rx="1"/><path d="M0.5 2V1.2Q0.5 0.2 1.5 0.2H6Q8.2 0.2 9.5 2z"/></svg></span>Unpaid £7.95</span>
           </div>
         </div>
-        <div class="details-more">⋮</div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Maestro Burger</div><div class="item-mod">+ Extra onions</div></div><div class="item-prices"><div class="item-price">€ 10,00</div><div class="item-price-mod">€ 2,00</div></div></div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Fries</div><div class="item-mod">+ Truffle mayo</div></div><div class="item-prices"><div class="item-price">€ 7,00</div><div class="item-price-mod">€ 2,00</div></div></div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Coca-Cola 0,5L</div></div><div class="item-prices"><div class="item-price">€ 4,60</div></div></div>
+        <div class="item-row"><span class="item-qty">1</span><div class="item-detail"><div class="item-name">Cheesecake New-York</div></div><div class="item-prices"><div class="item-price">€ 7,00</div></div></div>
       </div>
-
-      <div class="cust-pill-row">
-        <span class="cust-pill">Repeat customer</span>
-        <span class="cust-pill-name">Oliver S.</span>
-        <span class="cust-pill-chev">▾</span>
-      </div>
-
-      <div class="items-header-row">
-        <span class="items-count">7 items</span>
-        <div class="item-tags">
-          <span class="itag itag-alcohol">🍺 Alcohol</span>
-          <span class="itag itag-unpaid">⚡ Unpaid £7.95</span>
-        </div>
-      </div>
-
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Maestro Burger</span><span>€ 10,00</span></div>
-      <div class="item-addon"><span>+ Extra onions</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Fries</span><span>€ 7,00</span></div>
-      <div class="item-addon"><span>+ Truffle mayo</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Coca-Cola 0,5L</span><span>€ 4,60</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>1 Cheesecake New-York</span><span>€ 7,00</span></div>
-      <div class="item-divider"></div>
-      <div style="height:8px"></div>
     </div>
 
-    <div class="btm-actions">
-      <button class="btn-primary" onclick="doDone()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="white"/></svg>
+    <div class="action-bar">
+      <button class="btn-primary" onclick="openOrder(currentOrderId,'done')">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 8.5 6.5 12.5 13.5 4.5"/></svg>
         Done
       </button>
       <button class="btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" fill="#1A1A1A"/></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M13.25 4.25H11V2.75A.75.75 0 0 0 10.25 2h-4.5A.75.75 0 0 0 5 2.75v1.5H2.75A.75.75 0 0 0 2 5v6.25a.75.75 0 0 0 .75.75H4V14h8v-2h1.25a.75.75 0 0 0 .75-.75V5a.75.75 0 0 0-.75-.75ZM6.5 3.5h3V4.25h-3V3.5Zm4 9H5.5V9.5h5V12.5Zm1.75-3.25H2.75v-3.5h10.5v3.5Z"/></svg>
         Print receipt
       </button>
     </div>
-
-    <div class="bottom-nav">
-      <div class="nav-btn" onclick="navigateBack('screen-home')">◁</div>
-      <div class="nav-btn">○</div>
-      <div class="nav-btn">□</div>
+    <div class="android-nav">
+      <div class="nav-btn" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13L5 8l5-5"/></svg></div>
+      <div class="nav-btn" onclick="goHome()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/></svg></div>
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="1.5"/></svg></div>
     </div>
-  </div>
+  </div><!-- /screen-handover-detail -->
 
-  <!-- ══════════════════════════════════════════════════
-       SCREEN: ORDER DETAILS (DONE)
-  ══════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-done-details">
+
+  <!-- ════════════════════════════════════════
+       SCREEN: DONE DETAIL
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-done-detail">
     <div class="status-bar">
-      <span>9:41</span>
+      <span class="status-time">9:41</span>
       <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="4" y="5" width="3" height="7" rx="0.5"/><rect x="8" y="2" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="2.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><path d="M22 4v4a2 2 0 000-4z" fill="currentColor" fill-opacity="0.4"/></svg>
       </div>
     </div>
-    <div class="back-header">
-      <div class="back-btn" onclick="navigateBack('screen-home')">‹</div>
-      <span class="back-header-title">Done</span>
-      <div class="header-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#1A1A1A"/></svg>
-      </div>
-    </div>
-
-    <div class="details-scroll">
-      <div class="details-order-top">
-        <div style="position:relative;width:58px;height:58px;flex-shrink:0">
-          <svg width="58" height="58" style="transform:rotate(-90deg)">
-            <circle class="timer-track" cx="29" cy="29" r="24"/>
-            <circle class="timer-ring" cx="29" cy="29" r="24" stroke="#3D8C40"
-              stroke-dasharray="150.8" stroke-dashoffset="0"/>
-          </svg>
-          <div class="timer-label">
-            <div style="font-size:18px;color:#3D8C40;margin-bottom:-2px">✓</div>
-            <span style="font-size:10px;font-weight:700">20:30</span>
-          </div>
-        </div>
-        <div class="details-info">
-          <div class="details-title">Eerste Helmersstraat 56,<br>2054 DJ, Amsterdam,<br>Noord-Holland</div>
-          <div class="details-meta">
-            <span>#123 456 789</span>
-            <span style="display:flex;align-items:center;gap:3px">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#555"/></svg>
-              Delivery
-            </span>
-          </div>
-        </div>
-        <div class="details-more">⋮</div>
-      </div>
-
-      <div class="cust-pill-row">
-        <span class="cust-pill">Repeat customer</span>
-        <span class="cust-pill-name">Oliver S.</span>
-        <span class="cust-pill-chev">▾</span>
-      </div>
-
-      <div class="items-header-row">
-        <span class="items-count">7 items</span>
-        <div class="item-tags">
-          <span class="itag itag-alcohol">🍺 Alcohol</span>
-          <span class="itag itag-unpaid">⚡ Unpaid £7.95</span>
-        </div>
-      </div>
-
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Maestro Burger</span><span>€ 10,00</span></div>
-      <div class="item-addon"><span>+ Extra onions</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Fries</span><span>€ 7,00</span></div>
-      <div class="item-addon"><span>+ Truffle mayo</span><span>€ 2,00</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>2 x Coca-Cola 0,5L</span><span>€ 4,60</span></div>
-      <div class="item-divider"></div>
-      <div class="item-row bold"><span>1 Cheesecake New-York</span><span>€ 7,00</span></div>
-      <div class="item-divider"></div>
-      <div class="subtotal-row"><span>Subtotal</span><span>€ 27,50</span></div>
-      <div class="subtotal-row"><span>Delivery fee</span><span>€ 1,95</span></div>
-      <div style="height:8px"></div>
-    </div>
-
-    <div class="btm-actions">
-      <button class="btn-secondary" style="border:none;background:white">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" fill="#F46A00"/></svg>
-        <span style="color:#F46A00">Print receipt</span>
+    <div class="page-header">
+      <button class="icon-btn" onclick="goBack()">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13L5 8l5-5"/></svg>
+      </button>
+      <span class="page-title">Done</span>
+      <button class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </button>
     </div>
 
-    <div class="bottom-nav">
-      <div class="nav-btn" onclick="navigateBack('screen-home')">◁</div>
-      <div class="nav-btn">○</div>
-      <div class="nav-btn">□</div>
+    <div class="scroll-content" id="done-detail-scroll">
+      <div class="addr-block">
+        <div class="detail-ring"><svg viewBox="0 0 68 68" width="68" height="68">
+          <circle cx="34" cy="34" r="26" fill="white" stroke="var(--dt-color-green-5)" stroke-width="4"/>
+          <circle cx="34" cy="34" r="26" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+            stroke-dasharray="163.36" stroke-dashoffset="0"
+            stroke-linecap="round" transform="rotate(-90 34 34)"/>
+          <polyline points="25,28 30,33 44,21" fill="none" stroke="var(--dt-color-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="34" y="44" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--dt-color-green)" font-family="JETSansDigital,Arial,sans-serif">20:30</text>
+        </svg></div>
+        <div class="addr-info">
+          <div class="addr-main">Eerste Helmersstraat 56, 2054 DJ, Amsterdam, Noord-Holland</div>
+          <div class="addr-meta">
+            <span class="order-num">#123 456 789</span>
+            <span class="tag-delivery"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 16 12" fill="white"><path d="M14 6h-.5L12 3H9L7.5 6H5C3.9 6 3 6.9 3 8v.5H2v1h1.1c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2h3c.4 1.1 1.5 2 2.7 2s2.4-.9 2.8-2H16V8.5C16 7.1 14.9 6 13.5 6H14zm-8.3 4.8c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm8 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg></span>Delivery</span>
+          </div>
+        </div>
+        <button class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg>
+        </button>
+      </div>
+
+      <div class="customer-row">
+        <span style="background:#f0ece6;color:#242e30;font-size:12px;font-weight:400;padding:3px 10px;border-radius:50rem;flex-shrink:0;">Repeat customer</span>
+        <span style="font-weight:700;color:#000;font-size:16px;">Oliver S.</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="#f36805" style="margin-left:auto;flex-shrink:0;"><path d="M8 10.664 2.82 5.044l-.945.901 5.309 5.621a1.164 1.164 0 0 0 1.636 0l5.345-5.565-.962-.875L8 10.664Z"/></svg>
+      </div>
+
+      <div class="items-section">
+        <div class="items-header">
+          <span class="items-count">7 items</span>
+          <div class="badge-row">
+            <span class="tag-order"><span class="tag-icon-box"><svg width="10" height="11" viewBox="0 0 10 11" fill="white"><rect x="1.5" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M1 2.5Q0 3.5 0 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q4.5 3.5 3.5 2.5z"/><rect x="7" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M6.5 2.5Q5.5 3.5 5.5 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q10 3.5 9 2.5z"/></svg></span>Alcohol</span>
+            <span class="tag-unpaid"><span class="tag-icon-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="white"><rect x="0" y="2" width="10" height="6" rx="1"/><path d="M0.5 2V1.2Q0.5 0.2 1.5 0.2H6Q8.2 0.2 9.5 2z"/></svg></span>Unpaid £7.95</span>
+          </div>
+        </div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Maestro Burger</div><div class="item-mod">+ Extra onions</div></div><div class="item-prices"><div class="item-price">€ 10,00</div><div class="item-price-mod">€ 2,00</div></div></div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Fries</div><div class="item-mod">+ Truffle mayo</div></div><div class="item-prices"><div class="item-price">€ 7,00</div><div class="item-price-mod">€ 2,00</div></div></div>
+        <div class="item-row"><span class="item-qty">2 x</span><div class="item-detail"><div class="item-name">Coca-Cola 0,5L</div></div><div class="item-prices"><div class="item-price">€ 4,60</div></div></div>
+        <div class="item-row"><span class="item-qty">1</span><div class="item-detail"><div class="item-name">Cheesecake New-York</div></div><div class="item-prices"><div class="item-price">€ 7,00</div></div></div>
+      </div>
+
+      <div class="subtotal-section">
+        <div class="sub-row"><span>Subtotal</span><span>€ 27,50</span></div>
+        <div class="sub-row"><span>Service charge</span><span>€ 0,50</span></div>
+        <div class="sub-row"><span>Delivery fee</span><span>€ 2,50</span></div>
+        <div class="sub-row total"><span>Total</span><span>€ 30,50</span></div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M13.25 4.25H11V2.75A.75.75 0 0 0 10.25 2h-4.5A.75.75 0 0 0 5 2.75v1.5H2.75A.75.75 0 0 0 2 5v6.25a.75.75 0 0 0 .75.75H4V14h8v-2h1.25a.75.75 0 0 0 .75-.75V5a.75.75 0 0 0-.75-.75ZM6.5 3.5h3V4.25h-3V3.5Zm4 9H5.5V9.5h5V12.5Zm1.75-3.25H2.75v-3.5h10.5v3.5Z"/></svg>
+        Reprint receipt
+      </button>
+    </div>
+    <div class="android-nav">
+      <div class="nav-btn" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13L5 8l5-5"/></svg></div>
+      <div class="nav-btn" onclick="goHome()"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/></svg></div>
+      <div class="nav-btn"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="12" height="12" rx="1.5"/></svg></div>
+    </div>
+  </div><!-- /screen-done-detail -->
+
+
+  <!-- ════════════════════════════════════════
+       NOTIFICATION OVERLAY
+  ════════════════════════════════════════ -->
+  <div class="notif-backdrop" id="notif-overlay" style="display:none;" onclick="handleNotifBackdrop(event)">
+    <div class="notif-card" id="notif-card">
+      <div class="notif-header">
+        <span></span>
+        <span class="notif-header-title">1 order issue</span>
+        <button class="close-btn" onclick="closeNotif()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.868 3.205 8 7.073 4.133 3.205l-.928.928L7.073 8l-3.868 3.868.928.927L8 8.928l3.868 3.867.927-.927L8.928 8l3.867-3.867-.927-.928Z"/></svg>
+        </button>
+      </div>
+      <div class="notif-item">
+        <div class="err-icon">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="var(--dt-color-support-error)"><path fill-rule="evenodd" d="M8 1.478A6.523 6.523 0 1 0 8 14.524 6.523 6.523 0 0 0 8 1.478Zm-.656 9.844V7.344h1.312v3.978H7.344Zm0-5.29V4.7h1.312v1.331H7.344Z" clip-rule="evenodd"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-row">
+            <span class="notif-msg">Enter order manually!</span>
+            <span class="notif-time">2 mins ago</span>
+          </div>
+          <div class="notif-sub">BS7 2LP</div>
+          <button class="notif-ok" onclick="closeNotif()">Ok</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-card" id="tips-card">
+      <button class="tips-close" onclick="closeTips(event)">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.868 3.205 8 7.073 4.133 3.205l-.928.928L7.073 8l-3.868 3.868.928.927L8 8.928l3.868 3.867.927-.927L8.928 8l3.867-3.867-.927-.928Z"/></svg>
+      </button>
+      <div class="tips-title">Information and tips</div>
+      <div class="tip-row">
+        <div class="tip-icon">💡</div>
+        <div>
+          <div class="tip-text">Protect your Orderpad, set a PIN.</div>
+          <button class="tip-action">Setup PIN</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════
-       NEW ORDER OVERLAY (Delivery)
-  ══════════════════════════════════════════════════ -->
-  <div class="new-order-screen hidden" id="new-order-delivery">
-    <div class="status-bar" style="background:#F5F5F5">
-      <span>9:41</span>
-      <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
-      </div>
-    </div>
-
-    <div class="new-order-title">Delivery</div>
-
-    <div class="time-adjuster">
-      <button class="adj-btn" onclick="adjTime('delivery', -5)">−</button>
-      <div class="adj-center">
-        <div class="adj-number" id="delivery-time">45</div>
-        <div class="adj-unit">mins</div>
-      </div>
-      <button class="adj-btn" onclick="adjTime('delivery', 5)">+</button>
-    </div>
-
-    <button class="accept-btn" onclick="acceptOrder('delivery')">Accept</button>
-
-    <div style="height:1px;background:#E0E0E0;margin:0 16px 4px"></div>
-
-    <div class="order-detail-card">
-      <div class="cust-row">
-        <span class="cust-name">Oliver S</span>
-        <span class="badge badge-new">New customer</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-    <div class="order-detail-card">
-      <div class="order-num-row">
-        <span style="font-weight:800">1016</span>
-        <span style="color:#999">|</span>
-        <span>Rozengracht 204, 1016 NK</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-    <div class="order-detail-card">
-      <div class="price-row">
-        <span class="price-val">€25.50</span>
-        <span class="badge badge-paid">Paid</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-
-    <div style="background:white">
-      <div class="item-row"><span>2 x  Maestro Burger</span><span>€ 10,00</span></div>
-      <div class="item-row"><span>2 x  Coca-Cola 0,5L</span><span>€ 4,60</span></div>
-      <div class="item-row"><span>1 x  Cheesecake New-York</span><span>€ 7,00</span></div>
-      <div class="item-row"><span>1 x  Fries</span><span>€ 7,00</span></div>
-      <div class="show-more" onclick="toggleMore(this)">∨</div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════
-       NEW ORDER OVERLAY (Collection)
-  ══════════════════════════════════════════════════ -->
-  <div class="new-order-screen hidden" id="new-order-collection">
-    <div class="status-bar" style="background:#F5F5F5">
-      <span>9:41</span>
-      <div class="status-icons">
-        <div class="signal-bars"><span></span><span></span><span></span><span></span></div>
-        <span class="wifi-icon">📶</span>
-        <div class="battery"><div class="battery-fill"></div></div>
-      </div>
-    </div>
-
-    <div class="new-order-title">Collection</div>
-
-    <div class="time-adjuster">
-      <button class="adj-btn" onclick="adjTime('collection', -5)">−</button>
-      <div class="adj-center">
-        <div class="adj-number" id="collection-time">45</div>
-        <div class="adj-unit">mins</div>
-      </div>
-      <button class="adj-btn" onclick="adjTime('collection', 5)">+</button>
-    </div>
-
-    <button class="accept-btn" onclick="acceptOrder('collection')">Accept</button>
-
-    <div style="height:1px;background:#E0E0E0;margin:0 16px 4px"></div>
-
-    <div class="order-detail-card">
-      <div class="cust-row">
-        <span class="cust-name">Oliver S</span>
-        <span class="badge badge-new">New customer</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-    <div class="order-detail-card">
-      <div class="order-num-row">
-        <span style="font-weight:800">1016</span>
-        <span style="color:#999">|</span>
-        <span>Rozengracht 204, 1016 NK</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-    <div class="order-detail-card">
-      <div class="price-row">
-        <span class="price-val">€25.50</span>
-        <span class="badge badge-paid">Paid</span>
-      </div>
-    </div>
-    <div style="height:1px;background:#F0F0F0;margin:0 16px"></div>
-
-    <div style="background:white">
-      <div class="item-row"><span>2 x  Maestro Burger</span><span>€ 10,00</span></div>
-      <div class="item-row"><span>2 x  Coca-Cola 0,5L</span><span>€ 4,60</span></div>
-      <div class="item-row"><span>1 x  Cheesecake New-York</span><span>€ 7,00</span></div>
-      <div class="item-row"><span>1 x  Fries</span><span>€ 7,00</span></div>
-      <div class="show-more" onclick="toggleMore(this)">∨</div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════
-       CANCELLATION MODAL
-  ══════════════════════════════════════════════════ -->
-  <div class="modal-mask hidden" id="cancel-modal">
-    <div class="cancel-card">
-      <div class="cancel-illo">🛋️</div>
-      <div class="cancel-title">Order cancelled by customer</div>
-      <div class="cancel-sub">They changed their mind</div>
-      <div class="cancel-box">Order is being prepared</div>
-      <div class="cancel-info">
-        <span>Oliver S</span>
-        <span style="color:#888">#121 345 922</span>
-      </div>
-      <div class="cancel-info" style="margin-bottom:16px">
-        <span>2054 DJ</span>
-        <span>Eerste Helmersstraat</span>
-      </div>
-      <button class="ok-btn" onclick="closeCancellation()">Ok</button>
-    </div>
-  </div>
-
-</div><!-- /device -->
-
-<!-- Demo controls outside device -->
-<div class="demo-bar">
-  <button class="demo-btn" onclick="showNewOrder('delivery')">📦 New Delivery</button>
-  <button class="demo-btn" onclick="showNewOrder('collection')">🛍️ New Collection</button>
-  <button class="demo-btn" onclick="showCancellation()">❌ Cancellation</button>
-  <button class="demo-btn" onclick="resetDemo()">↺ Reset</button>
-</div>
+</div><!-- /phone -->
 
 <script>
-  /* ── App state ─────────────────────────────────────── */
-  const state = {
-    currentTab: 'prepare',
-    prepareOrders: [],
-    handoverOrders: [],
-    doneOrders: [],
-    hasScheduled: true,
-    schedOpen: false,
-  };
+  let timerVal = 45;
+  let screenStack = [];
 
-  const ORDER_DELIVERY = {
-    id: 1, type: 'delivery',
-    title: 'Eerste Helmersstraat 56, 2054 DJ, Amster...',
-    num: '#121 345 922', time: '16:10', mins: 45,
-    maxMins: 60, color: '#3D8C40',
-  };
-  const ORDER_COLLECTION = {
-    id: 2, type: 'collection',
-    title: 'Valentina C.',
-    num: '#121 345 922', time: null, mins: 45,
-    maxMins: 60, color: '#3D8C40',
-    isCollection: true,
-  };
-
-  /* ── Timer SVG helper ──────────────────────────────── */
-  function timerSVG(mins, maxMins, color, isDone) {
-    const r = 24, cx = 29, cy = 29;
-    const circ = 2 * Math.PI * r; // ~150.8
-    let offset, strokeColor, labelHTML;
-
-    if (isDone) {
-      offset = 0;
-      strokeColor = '#3D8C40';
-      labelHTML = `<div style="font-size:17px;color:#3D8C40;line-height:1">✓</div>
-                   <div style="font-size:10px;font-weight:700">20:30</div>`;
-    } else {
-      const frac = Math.max(0, Math.min(1, mins / maxMins));
-      offset = circ * (1 - frac);
-      strokeColor = mins <= 10 ? '#F4A700' : '#3D8C40';
-      labelHTML = `<span style="font-size:14px;font-weight:800">${mins}</span>
-                   <span style="font-size:9px;color:#777">min</span>`;
-    }
-
-    return `
-      <div style="position:relative;width:58px;height:58px;flex-shrink:0">
-        <svg width="58" height="58" style="transform:rotate(-90deg)">
-          <circle class="timer-track" cx="${cx}" cy="${cy}" r="${r}"/>
-          <circle class="timer-ring" cx="${cx}" cy="${cy}" r="${r}"
-            stroke="${strokeColor}" stroke-dasharray="${circ.toFixed(1)}"
-            stroke-dashoffset="${offset.toFixed(1)}"/>
-        </svg>
-        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1">
-          ${labelHTML}
-        </div>
-      </div>`;
-  }
-
-  /* ── Chip icon helper ──────────────────────────────── */
-  function deliveryChipSVG() {
-    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-      <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z
-               M6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z
-               m13.5-9l1.96 2.5H17V9.5h2.5z
-               m-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#555"/>
-    </svg>`;
-  }
-
-  /* ── Render home content ───────────────────────────── */
-  function renderHome() {
-    const tab = state.currentTab;
-    const orders = state[tab + 'Orders'];
-    const content = document.getElementById('home-content');
-
-    // Update tab labels
-    document.getElementById('cnt-prepare').textContent  = state.prepareOrders.length;
-    document.getElementById('cnt-handover').textContent = state.handoverOrders.length;
-    document.getElementById('cnt-done').textContent     = state.doneOrders.length;
-
-    ['prepare','handover','done'].forEach(t => {
-      document.getElementById('tab-' + t).className = 'tab' + (t === tab ? ' active' : '');
-    });
-
-    // Show/hide scheduled bar
-    const schedSection = document.getElementById('sched-section');
-    schedSection.style.display = (tab === 'prepare' && state.hasScheduled) ? '' : 'none';
-
-    // Render empty or cards
-    if (orders.length === 0) {
-      const msgs = {
-        prepare: ['You have 0 orders to prepare',
-          'Orders that need preparing appear here. Select an order to see more details. There\'ll be a Handover icon to tap once it\'s ready to go.'],
-        handover: ['You have 0 orders to hand over',
-          'Orders ready for handover will appear here. Select an order to see more details.'],
-        done: ['You have 0 completed orders',
-          'Completed orders will appear here for reference.'],
-      };
-      content.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-illo">👩‍🍳</div>
-          <div class="empty-title">${msgs[tab][0]}</div>
-          <div class="empty-desc">${msgs[tab][1]}</div>
-        </div>`;
-      return;
-    }
-
-    let html = '';
-    orders.forEach((order, i) => {
-      const isDone = tab === 'done';
-
-      let actionBtn;
-      if (tab === 'prepare') {
-        actionBtn = `<div class="action-btn" onclick="event.stopPropagation();goToDetails('prepare')">
-          <img src="Pick up.png" style="width:22px;height:22px;object-fit:contain"/>
-        </div>`;
-      } else if (tab === 'handover') {
-        actionBtn = `<div class="action-btn" onclick="event.stopPropagation();goToDetails('handover')" style="border-color:#F46A00">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="#F46A00"/></svg>
-        </div>`;
-      } else {
-        actionBtn = '';
-      }
-
-      let chips = `<div class="chip"><span>🕐</span><span>${order.time || '16:10'}</span></div>
-                   <div class="chip"><span>${order.num}</span></div>`;
-      if (order.isCollection) {
-        chips = `<div class="chip" style="color:#F46A00;font-weight:600">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="#F46A00"/></svg>
-          Collection
-        </div>
-        <div class="chip"><span>${order.num}</span></div>`;
-      }
-
-      html += `
-        <div class="order-card" onclick="goToDetails('${tab}')">
-          ${timerSVG(order.mins, order.maxMins, order.color, isDone)}
-          <div class="order-body">
-            <div class="order-title">${order.title}</div>
-            <div class="order-chips">${chips}</div>
-          </div>
-          ${actionBtn}
-        </div>`;
-    });
-
-    content.innerHTML = html;
-  }
-
-  /* ── Navigation helpers ────────────────────────────── */
-  function showScreen(id, direction) {
-    document.querySelectorAll('.screen').forEach(s => {
-      s.classList.remove('active', 'slide-in', 'slide-back');
-    });
-    const target = document.getElementById(id);
-    target.classList.add('active');
-    if (direction === 'forward') target.classList.add('slide-in');
-    if (direction === 'back')    target.classList.add('slide-back');
-  }
-
-  function navigateBack(targetId) {
-    showScreen(targetId, 'back');
-    renderHome();
+  function nav(screenId) {
+    const cur = document.querySelector('.screen.active');
+    screenStack.push(cur.id);
+    cur.classList.remove('active');
+    document.getElementById('screen-' + screenId).classList.add('active');
   }
 
   function goBack() {
-    showScreen('screen-home', 'back');
-    renderHome();
+    if (screenStack.length > 0) {
+      document.querySelector('.screen.active').classList.remove('active');
+      document.getElementById(screenStack.pop()).classList.add('active');
+    }
+  }
+
+  function goHome() {
+    document.querySelector('.screen.active').classList.remove('active');
+    document.getElementById('screen-home').classList.add('active');
+    screenStack = [];
   }
 
   function switchTab(tab) {
-    state.currentTab = tab;
-    renderHome();
+    ['prepare','handover','done'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      const pane = document.getElementById('pane-' + t);
+      pane.style.display = t === tab ? 'block' : 'none';
+    });
   }
 
-  function goToDetails(tab) {
-    if (tab === 'prepare')  showScreen('screen-prepare-details', 'forward');
-    if (tab === 'handover') showScreen('screen-handover-details', 'forward');
-    if (tab === 'done')     showScreen('screen-done-details', 'forward');
+  function adjTimer(d) {
+    timerVal = Math.max(5, Math.min(120, timerVal + d));
+    document.getElementById('timer-num').textContent = timerVal;
   }
 
-  /* ── Order flow actions ────────────────────────────── */
-  function doHandover() {
-    // Move order from prepare → handover with reduced time
-    if (state.prepareOrders.length) {
-      const order = { ...state.prepareOrders[0], mins: 9, maxMins: 60 };
-      state.prepareOrders = [];
-      state.handoverOrders = [order];
+  function acceptOrder() {
+    document.getElementById('new-order-modal').style.display = 'none';
+    nav('prepare-detail');
+  }
+
+  function showNotif() {
+    document.getElementById('tips-card').style.display = 'block';
+    document.getElementById('notif-overlay').style.display = 'flex';
+  }
+
+  function closeNotif() {
+    document.getElementById('notif-overlay').style.display = 'none';
+    document.getElementById('tips-card').style.display = 'block';
+  }
+
+  function closeTips(e) {
+    e.stopPropagation();
+    document.getElementById('tips-card').style.display = 'none';
+  }
+
+  function handleNotifBackdrop(e) {
+    if (e.target === document.getElementById('notif-overlay')) closeNotif();
+  }
+
+  function showNewOrder() { document.getElementById('new-order-modal').style.display = 'flex'; }
+
+  function moveToHandover(ordId, e) {
+    e.stopPropagation();
+    const card = document.getElementById(ordId);
+    if (!card) return;
+    // Swap the bag button for an orange checkmark Done button
+    const action = card.querySelector('.card-action');
+    action.className = 'card-action done-action';
+    action.setAttribute('onclick', `moveToDone('${ordId}', event)`);
+    action.innerHTML = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 8.5 6.5 12.5 13.5 4.5"/></svg>';
+    // Strip clock icon + time from sub-row, keep only order# span
+    const sub = card.querySelector('.order-sub');
+    if (sub) {
+      const orderSpan = [...sub.querySelectorAll('span')].find(s => s.textContent.trim().startsWith('#'));
+      if (orderSpan) {
+        sub.innerHTML = '';
+        sub.appendChild(orderSpan);
+      }
     }
-    state.currentTab = 'handover';
-    showScreen('screen-home', 'back');
-    renderHome();
+    // Move card to handover pane
+    card.setAttribute('onclick', `openOrder('${ordId}','handover')`);
+    document.getElementById('pane-handover').appendChild(card);
+    updateCounts();
+    switchTab('handover');
   }
 
-  function doDone() {
-    // Move order from handover → done
-    if (state.handoverOrders.length) {
-      const order = { ...state.handoverOrders[0], mins: 0, maxMins: 60 };
-      state.handoverOrders = [];
-      state.doneOrders = [order];
+  function moveToDone(ordId, e) {
+    e.stopPropagation();
+    const card = document.getElementById(ordId);
+    if (!card) return;
+    // Replace ring with checkmark + completion time ring
+    const orderTime = (orderData[ordId] && orderData[ordId].time) ? orderData[ordId].time : '';
+    const ring = card.querySelector('.ring-timer svg');
+    ring.innerHTML = `
+      <circle cx="28" cy="28" r="20" fill="white" stroke="var(--dt-color-green-5)" stroke-width="4"/>
+      <circle cx="28" cy="28" r="20" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+        stroke-dasharray="125.66" stroke-dashoffset="0"
+        stroke-linecap="round" transform="rotate(-90 28 28)"/>
+      <polyline points="20,24 24,28 33,18" fill="none" stroke="var(--dt-color-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${orderTime ? `<text x="28" y="34" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="var(--dt-color-green)" font-family="JETSansDigital,Arial,sans-serif">${orderTime}</text>` : ''}`;
+    const action = card.querySelector('.card-action');
+    if (action) action.remove();
+    // Strip sub-row to order# only
+    const sub = card.querySelector('.order-sub');
+    if (sub) {
+      const orderSpan = [...sub.querySelectorAll('span')].find(s => s.textContent.trim().startsWith('#'));
+      if (orderSpan) { sub.innerHTML = ''; sub.appendChild(orderSpan.cloneNode(true)); }
     }
-    state.currentTab = 'done';
-    showScreen('screen-home', 'back');
-    renderHome();
+    // Show full address without truncation
+    const addrEl = card.querySelector('.order-addr-wrap');
+    if (addrEl && orderData[ordId]) {
+      addrEl.textContent = orderData[ordId].addr;
+      addrEl.style.whiteSpace = 'normal';
+    }
+    card.setAttribute('onclick', `openOrder('${ordId}','done')`);
+    document.getElementById('pane-done').appendChild(card);
+    updateCounts();
+    switchTab('done');
   }
 
-  /* ── New order overlay ─────────────────────────────── */
-  function showNewOrder(type) {
-    document.getElementById('new-order-delivery').classList.add('hidden');
-    document.getElementById('new-order-collection').classList.add('hidden');
-    document.getElementById('new-order-' + type).classList.remove('hidden');
-    // reset time
-    document.getElementById(type + '-time').textContent = 45;
+  let currentOrderId = null;
+
+  const orderData = {
+    'ord-1': {
+      addr: 'Eerste Helmersstraat 56, 2054 DJ, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 922', time: '16:10',
+      customer: 'Emma V.', customerType: 'Repeat customer',
+      note: null,
+      ring: { mins: 45, color: 'var(--dt-color-green)', track: 'var(--dt-color-truffle-20)', offset: 0, late: false },
+      items: [
+        { qty: 2, name: 'Maestro Burger', mod: '+ Extra onions', price: '€ 10,00', modPrice: '€ 2,00' },
+        { qty: 2, name: 'Fries', mod: '+ Truffle mayo', price: '€ 7,00', modPrice: '€ 2,00' },
+        { qty: 2, name: 'Coca-Cola 0,5L', mod: null, price: '€ 4,60', modPrice: null },
+        { qty: 1, name: 'Cheesecake New-York', mod: null, price: '€ 7,00', modPrice: null }
+      ],
+      subtotal: '€ 32,60', serviceCharge: '€ 0,50', delivery: '€ 1,99', total: '€ 35,09',
+      tags: [{ cls: 'tag-order', label: 'Alcohol' }, { cls: 'tag-unpaid', label: 'Unpaid €7.95' }],
+      type: 'Delivery'
+    },
+    'ord-2': {
+      addr: 'Zommerdijkstraat 10-5, 1079 XA, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 900', time: '16:25',
+      customer: 'Lucas B.', customerType: 'New customer',
+      note: { type: 'info', text: 'Please ring doorbell twice' },
+      ring: { mins: 22, color: 'var(--dt-color-green)', track: 'var(--dt-color-truffle-20)', offset: 83.5, late: false },
+      items: [
+        { qty: 1, name: 'Pepperoni Pizza (Large)', mod: '+ Extra cheese', price: '€ 14,50', modPrice: '€ 1,50' },
+        { qty: 1, name: 'Garlic Bread', mod: null, price: '€ 3,50', modPrice: null },
+        { qty: 2, name: 'Fanta Orange 0,5L', mod: null, price: '€ 4,20', modPrice: null }
+      ],
+      subtotal: '€ 23,70', serviceCharge: '€ 0,50', delivery: '€ 2,50', total: '€ 26,70',
+      tags: [{ cls: 'tag-paid', label: 'Paid online' }],
+      type: 'Delivery'
+    },
+    'ord-3': {
+      addr: 'Rozengracht 204, 1016 NK, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 887', time: '16:38',
+      customer: 'Sophie M.', customerType: 'Repeat customer',
+      note: { type: 'no', text: 'No onions please' },
+      ring: { mins: 10, color: 'var(--dt-color-yellow)', track: 'var(--dt-color-truffle-20)', offset: 127.1, late: false },
+      items: [
+        { qty: 3, name: 'Chicken Nuggets (10pc)', mod: null, price: '€ 9,75', modPrice: null },
+        { qty: 1, name: 'BBQ Sauce', mod: null, price: '€ 0,75', modPrice: null },
+        { qty: 1, name: 'Milkshake Vanilla', mod: null, price: '€ 5,50', modPrice: null },
+        { qty: 2, name: 'Apple Pie', mod: null, price: '€ 7,00', modPrice: null }
+      ],
+      subtotal: '€ 23,00', serviceCharge: '€ 0,50', delivery: '€ 1,99', total: '€ 25,49',
+      tags: [{ cls: 'tag-paid', label: 'Paid online' }],
+      type: 'Delivery'
+    },
+    'ord-4': {
+      addr: 'Van Baerlestraat 56, 1071 BB, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 871', time: '16:45',
+      customer: 'Marco D.', customerType: 'Repeat customer',
+      note: { type: 'info', text: 'Leave at door — contactless delivery' },
+      ring: { mins: -5, color: 'var(--dt-color-red)', track: 'var(--dt-color-red-5)', offset: 0, late: true },
+      items: [
+        { qty: 1, name: 'Sushi Set (18pc)', mod: null, price: '€ 22,50', modPrice: null },
+        { qty: 1, name: 'Miso Soup', mod: null, price: '€ 3,00', modPrice: null },
+        { qty: 2, name: 'Sake 300ml', mod: null, price: '€ 9,80', modPrice: null }
+      ],
+      subtotal: '€ 35,30', serviceCharge: '€ 0,50', delivery: '€ 2,50', total: '€ 38,30',
+      tags: [{ cls: 'tag-order', label: 'Alcohol' }, { cls: 'tag-error', label: 'LATE' }],
+      type: 'Delivery'
+    },
+    'ord-h1': {
+      addr: 'Keizersgracht 432, 1016 GD, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 855', time: '16:18',
+      customer: 'Tina R.', customerType: 'New customer',
+      note: { type: 'info', text: 'I have COVID, please leave it on doorstep (Tip in envelope)' },
+      ring: { mins: 18, color: 'var(--dt-color-green)', track: 'var(--dt-color-truffle-20)', offset: 98.0, late: false },
+      items: [
+        { qty: 1, name: 'Margherita Pizza (Medium)', mod: '+ Basil leaves', price: '€ 10,50', modPrice: '€ 0,50' },
+        { qty: 1, name: 'Tiramisu', mod: null, price: '€ 5,50', modPrice: null },
+        { qty: 2, name: 'Sparkling Water 0,5L', mod: null, price: '€ 3,00', modPrice: null }
+      ],
+      subtotal: '€ 19,50', serviceCharge: '€ 0,50', delivery: '€ 1,99', total: '€ 21,99',
+      tags: [{ cls: 'tag-paid', label: 'Paid online' }],
+      type: 'Delivery'
+    },
+    'ord-h2': {
+      addr: 'Damstraat 12, 1012 JN, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 840', time: '16:06',
+      customer: 'Daan K.', customerType: 'Repeat customer',
+      note: { type: 'no', text: 'No mayo please' },
+      ring: { mins: 6, color: 'var(--dt-color-yellow)', track: 'var(--dt-color-truffle-20)', offset: 141.6, late: false },
+      items: [
+        { qty: 2, name: 'Classic Burger', mod: null, price: '€ 12,00', modPrice: null },
+        { qty: 1, name: 'Onion Rings', mod: null, price: '€ 3,50', modPrice: null },
+        { qty: 2, name: 'Heineken 0,3L', mod: null, price: '€ 5,60', modPrice: null },
+        { qty: 1, name: 'Brownie', mod: null, price: '€ 4,00', modPrice: null }
+      ],
+      subtotal: '€ 25,10', serviceCharge: '€ 0,50', delivery: '€ 2,50', total: '€ 28,10',
+      tags: [{ cls: 'tag-order', label: 'Alcohol' }],
+      type: 'Delivery'
+    },
+    'done-1': {
+      addr: 'Herengracht 100, 1015 BS, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 810', time: '15:42',
+      customer: 'Nina W.', customerType: 'Repeat customer',
+      note: null,
+      ring: { done: true, time: '15:42' },
+      items: [
+        { qty: 1, name: 'Pad Thai Chicken', mod: '+ Extra peanuts', price: '€ 13,50', modPrice: '€ 0,50' },
+        { qty: 1, name: 'Spring Rolls (4pc)', mod: null, price: '€ 5,50', modPrice: null },
+        { qty: 2, name: 'Thai Iced Tea', mod: null, price: '€ 7,00', modPrice: null }
+      ],
+      subtotal: '€ 26,50', serviceCharge: '€ 0,50', delivery: '€ 1,99', total: '€ 28,99',
+      tags: [{ cls: 'tag-paid', label: 'Paid online' }],
+      type: 'Delivery'
+    },
+    'done-2': {
+      addr: 'Prinsengracht 263, 1016 GV, Amsterdam, Noord-Holland',
+      orderNum: '#121 345 798', time: '15:28',
+      customer: 'Jan P.', customerType: 'Repeat customer',
+      note: { type: 'info', text: 'Apartment 3B, buzz in' },
+      ring: { done: true, time: '15:28' },
+      items: [
+        { qty: 2, name: 'Vegetarian Wrap', mod: '+ Hummus', price: '€ 9,50', modPrice: '€ 0,50' },
+        { qty: 1, name: 'Greek Salad', mod: null, price: '€ 7,00', modPrice: null },
+        { qty: 2, name: 'Orange Juice 0,4L', mod: null, price: '€ 5,00', modPrice: null }
+      ],
+      subtotal: '€ 21,50', serviceCharge: '€ 0,50', delivery: '€ 1,99', total: '€ 23,99',
+      tags: [{ cls: 'tag-paid', label: 'Paid online' }],
+      type: 'Delivery'
+    }
+  };
+
+  function detailRingSvg(ring) {
+    if (ring.done) {
+      const t = ring.time || '';
+      return `<svg viewBox="0 0 68 68" width="68" height="68">
+        <circle cx="34" cy="34" r="26" fill="white" stroke="var(--dt-color-green-5)" stroke-width="4"/>
+        <circle cx="34" cy="34" r="26" fill="none" stroke="var(--dt-color-green)" stroke-width="4"
+          stroke-dasharray="163.36" stroke-dashoffset="0"
+          stroke-linecap="round" transform="rotate(-90 34 34)"/>
+        <polyline points="25,28 30,33 44,21" fill="none" stroke="var(--dt-color-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${t ? `<text x="34" y="44" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--dt-color-green)" font-family="JETSansDigital,Arial,sans-serif">${t}</text>` : ''}
+      </svg>`;
+    }
+    const numFill = ring.late ? '#cc0300' : '#242e30';
+    return `<svg viewBox="0 0 68 68" width="68" height="68">
+      <circle cx="34" cy="34" r="26" fill="white" stroke="${ring.track}" stroke-width="4"/>
+      <circle cx="34" cy="34" r="26" fill="none" stroke="${ring.color}" stroke-width="4"
+        stroke-dasharray="163.36" stroke-dashoffset="${ring.offset}"
+        stroke-linecap="round" transform="rotate(-90 34 34)"/>
+      <text x="34" y="30" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="${numFill}" font-family="JETSansDigital,Arial,sans-serif">${ring.mins}</text>
+      <text x="34" y="43" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#242e30" font-family="JETSansDigital,Arial,sans-serif">min</text>
+    </svg>`;
   }
 
-  function adjTime(type, delta) {
-    const el = document.getElementById(type + '-time');
-    let val = parseInt(el.textContent) + delta;
-    if (val < 5) val = 5;
-    if (val > 120) val = 120;
-    el.textContent = val;
+  function openOrder(ordId, stage) {
+    currentOrderId = ordId;
+    const order = orderData[ordId];
+    if (!order) return;
+    document.getElementById(stage + '-detail-scroll').innerHTML = buildDetail(order, stage);
+    nav(stage + '-detail');
   }
 
-  function acceptOrder(type) {
-    const mins = parseInt(document.getElementById(type + '-time').textContent);
-    const order = type === 'delivery'
-      ? { ...ORDER_DELIVERY, mins, maxMins: Math.max(mins, 60) }
-      : { ...ORDER_COLLECTION, mins, maxMins: Math.max(mins, 60) };
-
-    state.prepareOrders.push(order);
-    state.currentTab = 'prepare';
-
-    document.getElementById('new-order-' + type).classList.add('hidden');
-    renderHome();
+  function buildDetail(order, stage) {
+    const itemCount = order.items.reduce((s, i) => s + i.qty, 0);
+    const noteIconX = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1.478A6.523 6.523 0 1 0 8 14.524 6.523 6.523 0 0 0 8 1.478ZM5.596 5.596a.656.656 0 0 1 .927 0L8 7.073l1.477-1.477a.656.656 0 1 1 .927.927L8.927 8l1.477 1.477a.656.656 0 1 1-.927.927L8 8.927 6.523 10.404a.656.656 0 1 1-.927-.927L7.073 8 5.596 6.523a.656.656 0 0 1 0-.927Z" clip-rule="evenodd"/></svg>`;
+    const noteIconI = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1.478A6.523 6.523 0 1 0 8 14.524 6.523 6.523 0 0 0 8 1.478Zm-.656 9.844V7.344h1.312v3.978H7.344Zm0-5.29V4.7h1.312v1.331H7.344Z" clip-rule="evenodd"/></svg>`;
+    const noteHtml = order.note ? `
+      <div class="notes-area">
+        <div class="note ${order.note.type}">${order.note.type === 'no' ? noteIconX : noteIconI} ${order.note.text}</div>
+      </div>` : '';
+    const tagsHtml = order.tags.map(t => {
+      if (t.cls === 'tag-order') {
+        return `<span class="tag-order"><span class="tag-icon-box"><svg width="10" height="11" viewBox="0 0 10 11" fill="white"><rect x="1.5" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M1 2.5Q0 3.5 0 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q4.5 3.5 3.5 2.5z"/><rect x="7" y="0" width="1.5" height="2.5" rx="0.5"/><path d="M6.5 2.5Q5.5 3.5 5.5 5v5q0 .5.7.5h3.1q.7 0 .7-.5V5Q10 3.5 9 2.5z"/></svg></span>${t.label}</span>`;
+      }
+      if (t.cls === 'tag-unpaid') {
+        return `<span class="tag-unpaid"><span class="tag-icon-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="white"><rect x="0" y="2" width="10" height="6" rx="1"/><path d="M0.5 2V1.2Q0.5 0.2 1.5 0.2H6Q8.2 0.2 9.5 2z"/></svg></span>${t.label}</span>`;
+      }
+      if (t.cls === 'tag-paid') {
+        return `<span class="tag-paid"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 11 8"><rect x=".5" y=".5" width="10" height="7" rx=".8" fill="white"/><rect x=".5" y="2.2" width="10" height="1.5" fill="#aaa"/><rect x="1.5" y="4.2" width="2.5" height="1.8" rx=".4" fill="#aaa"/></svg></span>${t.label}</span>`;
+      }
+      return `<span class="tag ${t.cls}">${t.label}</span>`;
+    }).join('');
+    const itemsHtml = order.items.map(i => `
+      <div class="item-row">
+        <span class="item-qty">${i.qty > 1 ? i.qty + ' x' : i.qty}</span>
+        <div class="item-detail">
+          <div class="item-name">${i.name}</div>
+          ${i.mod ? `<div class="item-mod">${i.mod}</div>` : ''}
+        </div>
+        <div class="item-prices">
+          <div class="item-price">${i.price}</div>
+          ${i.modPrice ? `<div class="item-price-mod">${i.modPrice}</div>` : ''}
+        </div>
+      </div>`).join('');
+    const subtotalHtml = `
+      <div class="subtotal-section">
+        <div class="sub-row"><span>Subtotal</span><span>${order.subtotal}</span></div>
+        <div class="sub-row"><span>Service charge</span><span>${order.serviceCharge}</span></div>
+        <div class="sub-row"><span>Delivery fee</span><span>${order.delivery}</span></div>
+        <div class="sub-row total"><span>Total</span><span>${order.total}</span></div>
+      </div>`;
+    return `
+      <div class="addr-block">
+        <div class="detail-ring">${detailRingSvg(order.ring)}</div>
+        <div class="addr-info">
+          <div class="addr-main">${order.addr}</div>
+          <div class="addr-meta">
+            <span class="order-num">${order.orderNum}</span>
+            <span class="tag-delivery"><span class="tag-icon-box"><svg width="11" height="8" viewBox="0 0 16 12" fill="white"><path d="M14 6h-.5L12 3H9L7.5 6H5C3.9 6 3 6.9 3 8v.5H2v1h1.3C3.7 10.6 4.8 11.5 6 11.5s2.3-.9 2.7-2h3c.4 1.1 1.5 2 2.7 2s2.3-.9 2.7-2H17V8c0-1.1-.9-2-2-2h-1zm-8 4.5c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm8 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/></svg></span>${order.type}</span>
+          </div>
+        </div>
+        <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg></button>
+      </div>
+      <div class="customer-row">
+        <span style="background:#f0ece6;color:#242e30;font-size:12px;font-weight:400;padding:3px 10px;border-radius:50rem;white-space:nowrap;flex-shrink:0;">${order.customerType}</span>
+        <span style="font-weight:700;color:#000;font-size:16px;">${order.customer}</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="#f36805" style="margin-left:auto;flex-shrink:0;"><path d="M8 10.664 2.82 5.044l-.945.901 5.309 5.621a1.164 1.164 0 0 0 1.636 0l5.345-5.565-.962-.875L8 10.664Z"/></svg>
+      </div>
+      ${noteHtml}
+      <div class="items-section">
+        <div class="items-header">
+          <span class="items-count">${itemCount} items</span>
+          <div class="badge-row">${tagsHtml}</div>
+        </div>
+        ${itemsHtml}
+      </div>
+      ${subtotalHtml}`;
   }
 
-  /* ── Cancellation modal ────────────────────────────── */
-  function showCancellation() {
-    document.getElementById('cancel-modal').classList.remove('hidden');
-    document.getElementById('bell-dot').classList.add('visible');
+  function updateCounts() {
+    const prepare  = document.getElementById('pane-prepare').querySelectorAll('.order-card').length;
+    const handover = document.getElementById('pane-handover').querySelectorAll('.order-card').length;
+    const done     = document.getElementById('pane-done').querySelectorAll('.order-card').length;
+    document.getElementById('tab-prepare').textContent  = `Prepare (${prepare})`;
+    document.getElementById('tab-handover').textContent = `Handover (${handover})`;
+    document.getElementById('tab-done').textContent     = `Done (${done})`;
   }
-
-  function closeCancellation() {
-    document.getElementById('cancel-modal').classList.add('hidden');
-    document.getElementById('bell-dot').classList.remove('visible');
-  }
-
-  /* ── Scheduled accordion ───────────────────────────── */
-  function toggleSched() {
-    state.schedOpen = !state.schedOpen;
-    document.getElementById('sched-expanded').className =
-      'sched-expanded' + (state.schedOpen ? ' visible' : '');
-    document.getElementById('sched-chevron').className =
-      'sched-chevron' + (state.schedOpen ? ' open' : '');
-  }
-
-  /* ── Show more items ───────────────────────────────── */
-  function toggleMore(el) {
-    el.textContent = el.textContent === '∨' ? '∧' : '∨';
-  }
-
-  /* ── Reset demo ────────────────────────────────────── */
-  function resetDemo() {
-    state.prepareOrders  = [];
-    state.handoverOrders = [];
-    state.doneOrders     = [];
-    state.currentTab     = 'prepare';
-    state.schedOpen      = false;
-    document.getElementById('new-order-delivery').classList.add('hidden');
-    document.getElementById('new-order-collection').classList.add('hidden');
-    document.getElementById('cancel-modal').classList.add('hidden');
-    document.getElementById('bell-dot').classList.remove('visible');
-    document.getElementById('delivery-time').textContent   = 45;
-    document.getElementById('collection-time').textContent = 45;
-    showScreen('screen-home', null);
-    renderHome();
-  }
-
-  /* ── Init ──────────────────────────────────────────── */
-  // Start with a delivery order already in Prepare to demo the full flow
-  state.prepareOrders = [{ ...ORDER_DELIVERY }];
-  state.hasScheduled  = true;
-  renderHome();
-  showScreen('screen-home', null);
 </script>
 </body>
 </html>
